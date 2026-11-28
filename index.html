@@ -1,1 +1,2564 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#120A06">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bon Goût DZ">
+    <title>Bon Goût DZ — Le Goût du Bonheur | Poutines Sucrées, Crêpes, Gaufres & Pancakes à Tizi Ouzou</title>
+    <meta name="description" content="Bon Goût DZ (@bongoutdz) à Tizi Ouzou, en face de la SAA (P22R+6QJ). Poutines sucrées, crêpes Mordjene & chocolat, pancakes, gaufres, Cheesecake San Sebastián, Box Cookies et milkshakes. Livraison disponible au 0552 86 99 79.">
 
+    <!-- Google Fonts : Plus Jakarta Sans, Playfair Display & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cocoa: {
+                            950: '#120A06',
+                            900: '#180E09',
+                            850: '#1E120B',
+                            800: '#27170E',
+                            700: '#382216',
+                            600: '#4D3020',
+                        },
+                        gold: {
+                            200: '#FBE8A6',
+                            300: '#F7D574',
+                            400: '#F4B427',
+                            500: '#E59F14',
+                            600: '#C4810A',
+                        },
+                        cream: {
+                            50: '#FFF8F0',
+                            100: '#F7ECE0',
+                            200: '#DFCBB8',
+                        },
+                        pistachio: {
+                            400: '#9CCC65',
+                            500: '#7CB342',
+                        },
+                        berry: {
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                        }
+                    },
+                    boxShadow: {
+                        'gold': '0 12px 32px -6px rgba(244, 180, 39, 0.34)',
+                        'gold-sm': '0 4px 16px -2px rgba(244, 180, 39, 0.25)',
+                        'card': '0 20px 45px -16px rgba(0, 0, 0, 0.9)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #120A06;
+            color: #FFF8F0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120A06;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #382216;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F4B427;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FBE8A6 0%, #F4B427 55%, #E59F14 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #F7D574 0%, #F4B427 50%, #E59F14 100%);
+        }
+
+        .btn-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-sheen::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -80%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            animation: sheenSweep 4.5s infinite;
+        }
+
+        @keyframes sheenSweep {
+            0% { left: -80%; }
+            30% { left: 145%; }
+            100% { left: 145%; }
+        }
+
+        .view-panel {
+            display: none;
+            animation: panelFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .view-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.32); }
+            100% { transform: scale(1); }
+        }
+        .heart-pop {
+            animation: heartPop 0.32s ease-out;
+        }
+
+        .cocoa-pattern {
+            background-image: radial-gradient(rgba(244, 180, 39, 0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 lg:pb-0 selection:bg-gold-400 selection:text-cocoa-950">
+
+    <!-- ==================== BANDEAU SUPÉRIEUR LOCALISATION & CONTACT ==================== -->
+    <div class="bg-cocoa-900 border-b border-gold-400/15 text-[11px] sm:text-xs py-2 px-4 relative z-40">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 mx-auto sm:mx-0 text-cream-200">
+                <span class="text-gold-400">📍</span>
+                <span>Tizi Ouzou • <strong class="text-cream-50">En face de la SAA</strong> <span class="text-cream-200/55 font-mono">(P22R+6QJ)</span></span>
+                <span class="hidden xl:inline text-gold-400/30">|</span>
+                <span class="hidden xl:inline text-cream-200/80">🕒 Lun–Jeu & Sam–Dim : <strong class="text-gold-300">11h–00h</strong> • Ven : <strong class="text-gold-300">14h–00h</strong></span>
+                <span class="hidden md:inline text-gold-400/30">|</span>
+                <span class="hidden md:inline text-pistachio-400 font-semibold">🛵 Livraison & Sur place</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-3.5">
+                <a href="https://instagram.com/bongoutdz" target="_blank" rel="noopener" class="text-cream-200/80 hover:text-gold-300 transition font-semibold">
+                    Instagram
+                </a>
+                <span class="text-gold-400/25">•</span>
+                <a href="https://www.facebook.com/profile.php?id=61585060934541&locale=fr_FR" target="_blank" rel="noopener" class="text-cream-200/80 hover:text-gold-300 transition font-semibold">
+                    Facebook
+                </a>
+                <span class="text-gold-400/25">•</span>
+                <a href="https://www.tiktok.com/@bongoutdz" target="_blank" rel="noopener" class="text-cream-200/80 hover:text-gold-300 transition font-semibold">
+                    TikTok @bongoutdz
+                </a>
+                <span class="text-gold-400/25">•</span>
+                <a href="tel:+213552869979" class="font-mono font-bold text-gold-400 hover:underline">
+                    📞 0552 86 99 79
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BANNIÈRE INSTALLATION PWA DISCRÈTE ==================== -->
+    <div id="pwa-install-banner" class="hidden bg-gradient-to-r from-cocoa-850 via-cocoa-800 to-cocoa-850 border-b border-gold-400/30 px-4 py-2.5 relative z-40">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg shrink-0">📲</span>
+                <p class="text-xs text-cream-100 truncate">
+                    <strong class="text-gold-300">Installez Bon Goût DZ</strong> pour commander en 1 clic depuis votre écran d'accueil.
+                </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="bg-gold-gradient text-cocoa-950 font-extrabold text-xs px-3.5 py-1.5 rounded-xl shadow-gold-sm hover:brightness-105 transition">
+                    Installer
+                </button>
+                <button onclick="dismissPwaBanner()" aria-label="Fermer" class="text-cream-200/60 hover:text-cream-50 text-xs px-1.5 py-1">
+                    ✕
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER STICKY GLASSMORPHISM ==================== -->
+    <header class="sticky top-0 z-40 bg-cocoa-950/90 backdrop-blur-xl border-b border-gold-400/15 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+            
+            <!-- Logo Emblème Bon Goût DZ -->
+            <button onclick="navigateTo('accueil')" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_4px_14px_rgba(244,180,39,0.38)]" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bgBadgeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FBE8A6"/>
+                                <stop offset="50%" stop-color="#F4B427"/>
+                                <stop offset="100%" stop-color="#E59F14"/>
+                            </linearGradient>
+                            <radialGradient id="bgBadgeCocoa" cx="50%" cy="42%" r="58%">
+                                <stop offset="0%" stop-color="#382216"/>
+                                <stop offset="100%" stop-color="#120A06"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="60" cy="60" r="56" fill="url(#bgBadgeGold)"/>
+                        <circle cx="60" cy="60" r="50" fill="url(#bgBadgeCocoa)" stroke="#FBE8A6" stroke-width="1.5"/>
+                        <circle cx="24" cy="40" r="1.8" fill="#FBE8A6"/>
+                        <circle cx="96" cy="40" r="1.8" fill="#FBE8A6"/>
+                        <polygon points="60,14 62,20 68,20 63,24 65,30 60,26 55,30 57,24 52,20 58,20" fill="#FBE8A6"/>
+                        <path d="M33 65 Q60 82 87 65 L81 82 Q60 91 39 82 Z" fill="#FFF8F0"/>
+                        <path d="M31 61 C31 48, 46 44, 60 44 C74 44, 89 48, 89 61 C85 68, 79 62, 75 68 C71 73, 66 64, 60 69 C54 64, 49 73, 45 68 C41 62, 35 68, 31 61 Z" fill="#27170E" stroke="#F4B427" stroke-width="1.2"/>
+                        <circle cx="46" cy="46" r="5.5" fill="#F43F5E"/>
+                        <circle cx="74" cy="46" r="5.5" fill="#F43F5E"/>
+                        <circle cx="60" cy="40" r="6.8" fill="#E11D48"/>
+                        <circle cx="52" cy="52" r="3.4" fill="#9CCC65"/>
+                        <circle cx="68" cy="52" r="3.4" fill="#9CCC65"/>
+                        <circle cx="60" cy="50" r="3" fill="#F7D574"/>
+                        <rect x="18" y="85" width="84" height="17" rx="8.5" fill="url(#bgBadgeGold)"/>
+                        <text x="60" y="96.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-size="10.5" fill="#120A06" letter-spacing="0.6">BON GOÛT</text>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif font-black text-lg sm:text-xl tracking-tight text-gold-gradient block leading-none">BON GOÛT DZ</span>
+                    <span class="text-[11px] sm:text-xs text-cream-200/75 font-medium block mt-1">Le goût du bonheur • Tizi Ouzou</span>
+                </div>
+            </button>
+
+            <!-- Navigation Desktop (5 Onglets) -->
+            <nav class="hidden lg:flex items-center gap-1 bg-cocoa-900 p-1.5 rounded-2xl border border-gold-400/15">
+                <button data-nav="accueil" onclick="navigateTo('accueil')" class="desk-tab px-4 py-2 rounded-xl text-sm font-bold transition-all">
+                    Accueil
+                </button>
+                <button data-nav="carte" onclick="navigateTo('carte')" class="desk-tab px-4 py-2 rounded-xl text-sm font-bold transition-all">
+                    La Carte
+                </button>
+                <button data-nav="composer" onclick="navigateTo('composer')" class="desk-tab px-4 py-2 rounded-xl text-sm font-bold transition-all">
+                    Sur-Mesure
+                </button>
+                <button data-nav="favoris" onclick="navigateTo('favoris')" class="desk-tab px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5">
+                    <span>Favoris</span>
+                    <span id="desk-fav-badge" class="hidden px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded-full bg-berry-500 text-white">0</span>
+                </button>
+                <button data-nav="infos" onclick="navigateTo('infos')" class="desk-tab px-4 py-2 rounded-xl text-sm font-bold transition-all">
+                    Infos & Accès
+                </button>
+            </nav>
+
+            <!-- Actions Rapides Header : Favoris Mobile + Panier -->
+            <div class="flex items-center gap-2">
+                <button onclick="navigateTo('favoris')" aria-label="Mes Favoris" class="relative lg:hidden w-10 h-10 rounded-xl bg-cocoa-850 border border-gold-400/20 flex items-center justify-center text-cream-100 hover:border-berry-400 transition">
+                    <span class="text-base">❤️</span>
+                    <span id="header-fav-count" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-berry-500 text-white text-[10px] font-mono font-extrabold flex items-center justify-center">0</span>
+                </button>
+
+                <button onclick="openCartDrawer()" class="relative flex items-center gap-2 bg-gold-gradient text-cocoa-950 font-extrabold px-3.5 sm:px-5 py-2.5 rounded-2xl shadow-gold-sm hover:brightness-105 active:scale-95 transition btn-sheen">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span class="hidden sm:inline text-sm">Panier</span>
+                    <span id="header-cart-total" class="font-mono text-xs sm:text-sm bg-cocoa-950 text-gold-400 px-2 py-0.5 rounded-lg">0 DA</span>
+                    <span id="header-cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-pistachio-500 text-cocoa-950 text-[11px] font-black flex items-center justify-center shadow">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CORPS DE L'APPLICATION ==================== -->
+    <main class="flex-1">
+
+        <!-- ================================================================= -->
+        <!-- VUE 1 : ACCUEIL                                                   -->
+        <!-- ================================================================= -->
+        <section id="view-accueil" class="view-panel active">
+            
+            <!-- HERO GOURMAND -->
+            <div class="relative overflow-hidden cocoa-pattern border-b border-gold-400/15">
+                <div class="absolute -top-28 -right-28 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 -left-24 w-80 h-80 bg-berry-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-10 sm:py-14">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        
+                        <!-- Colonne Texte & CTA -->
+                        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-cocoa-850 border border-gold-400/30 rounded-full px-4 py-1.5">
+                                <span class="text-gold-300 text-xs font-bold">📍 En face de la SAA • Tizi Ouzou</span>
+                                <span class="text-cream-200/30">•</span>
+                                <span class="text-pistachio-400 text-xs font-bold">🛵 Livraison disponible</span>
+                            </div>
+
+                            <h1 class="font-serif font-black text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-cream-50">
+                                Bon Goût DZ — <span class="text-gold-gradient">Le goût du bonheur</span> à chaque bouchée.
+                            </h1>
+
+                            <p class="text-cream-200/85 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                                Poutines sucrées ultra-généreuses, crêpes croustillantes ou moelleuses à la crème <strong class="text-gold-300">El Mordjene</strong> & chocolat fondant, pancakes dorés, gaufres, <strong class="text-cream-50">Cheesecake San Sebastián</strong>, <strong class="text-cream-50">Box Cookies</strong> et milkshakes glacés.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
+                                <button onclick="navigateTo('carte')" class="bg-gold-gradient text-cocoa-950 font-extrabold text-base px-7 py-4 rounded-2xl shadow-gold hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2.5 btn-sheen">
+                                    <span>Commander maintenant</span>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                                </button>
+
+                                <button onclick="navigateTo('composer')" class="bg-cocoa-850 hover:bg-cocoa-800 text-cream-50 border border-gold-400/35 font-bold text-base px-6 py-4 rounded-2xl transition flex items-center justify-center gap-2 active:scale-[0.98]">
+                                    <span>✨ Composer ma Box</span>
+                                </button>
+                            </div>
+
+                            <!-- Points clés authentiques -->
+                            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-xl mx-auto lg:mx-0">
+                                <div class="bg-cocoa-850 border border-gold-400/15 rounded-2xl p-3 text-center">
+                                    <div class="text-sm sm:text-base font-extrabold text-gold-400">Dès 300 DA</div>
+                                    <div class="text-[11px] text-cream-200/70 mt-0.5">Crêpes Mordjene</div>
+                                </div>
+                                <div class="bg-cocoa-850 border border-gold-400/15 rounded-2xl p-3 text-center">
+                                    <div class="text-sm sm:text-base font-extrabold text-cream-50">San Sebastián</div>
+                                    <div class="text-[11px] text-cream-200/70 mt-0.5">Part à 350 DA</div>
+                                </div>
+                                <div class="bg-cocoa-850 border border-gold-400/15 rounded-2xl p-3 text-center">
+                                    <div class="text-sm sm:text-base font-extrabold text-pistachio-400">Sur-Mesure</div>
+                                    <div class="text-[11px] text-cream-200/70 mt-0.5">16 suppléments</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visuel Héro Appétissant -->
+                        <div class="lg:col-span-5">
+                            <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden border border-gold-400/35 shadow-card bg-cocoa-850 group">
+                                <div class="aspect-[4/4] sm:aspect-[4/3] lg:aspect-[4/4] relative overflow-hidden bg-gradient-to-br from-cocoa-800 to-cocoa-950">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85" 
+                                        alt="Poutine Bon Goût — Coupe gourmande chocolat et fruits"
+                                        onerror="this.style.display='none'"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                    >
+                                    <div class="absolute inset-0 bg-gradient-to-t from-cocoa-950 via-cocoa-950/35 to-transparent"></div>
+
+                                    <div class="absolute top-4 left-4 bg-cocoa-950/90 backdrop-blur-md border border-gold-400/40 px-3.5 py-1.5 rounded-full">
+                                        <span class="text-xs font-extrabold text-gold-300">Création Signature</span>
+                                    </div>
+
+                                    <button onclick="toggleFavoriteItem('poutine-bon-gout', event)" aria-label="Ajouter Poutine Bon Goût aux favoris" class="fav-heart-btn absolute top-4 right-4 w-10 h-10 rounded-full bg-cocoa-950/85 backdrop-blur-md border border-white/15 flex items-center justify-center text-lg hover:scale-110 transition" data-fav-id="poutine-bon-gout">
+                                        🤍
+                                    </button>
+
+                                    <div class="absolute bottom-4 left-4 right-4 bg-cocoa-900/95 backdrop-blur-xl border border-gold-400/30 rounded-2xl p-4">
+                                        <div class="flex items-center justify-between gap-3">
+                                            <div>
+                                                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Box Poutine</span>
+                                                <h2 class="font-serif font-bold text-lg text-cream-50">Poutine Bon Goût</h2>
+                                                <p class="text-xs text-cream-200/75 line-clamp-1">Fruits frais, chocolats premium, fruits secs & nappages</p>
+                                            </div>
+                                            <button onclick="openProductModal('poutine-bon-gout')" class="shrink-0 bg-gold-gradient text-cocoa-950 font-mono font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-gold-sm hover:brightness-105 transition">
+                                                1 500 DA +
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- BANDEAU ACCÈS RAPIDE AUX FAVORIS -->
+            <div id="home-favorites-strip" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+                <div class="bg-cocoa-850 border border-berry-500/30 rounded-3xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">❤️</span>
+                            <div>
+                                <h2 class="font-serif font-bold text-lg sm:text-xl text-cream-50">Vos Favoris Enregistrés</h2>
+                                <p class="text-xs text-cream-200/70">Recommandez vos douceurs préférées en un seul geste</p>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('favoris')" class="text-xs font-extrabold text-berry-400 hover:underline shrink-0">
+                            Gérer tout →
+                        </button>
+                    </div>
+                    <div id="home-favorites-list" class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Injecté dynamiquement -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- RACCOURCIS CATÉGORIES -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-serif font-black text-xl sm:text-2xl text-cream-50">Explorer par Envie</h2>
+                    <button onclick="navigateTo('carte')" class="text-xs font-bold text-gold-400 hover:underline">Tout voir →</button>
+                </div>
+                <div id="home-category-pills" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+
+            <!-- CARROUSEL HORIZONTAL : LES SIGNATURES BON GOÛT -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Incontournables de la maison</span>
+                        <h2 class="font-serif font-black text-2xl sm:text-3xl text-cream-50 mt-0.5">Les Signatures Bon Goût</h2>
+                    </div>
+                    <button onclick="navigateTo('carte')" class="self-start sm:self-auto text-xs font-bold text-gold-300 bg-cocoa-850 hover:bg-cocoa-800 border border-gold-400/25 px-4 py-2.5 rounded-xl transition">
+                        Ouvrir la carte complète →
+                    </button>
+                </div>
+
+                <div id="home-signatures-scroll" class="flex lg:grid lg:grid-cols-3 gap-5 overflow-x-auto no-scrollbar pb-3 snap-x snap-mandatory">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+
+            <!-- ENCART BOUTIQUE, INSTAGRAM & TIKTOK @BONGOUTDZ -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+                <div class="bg-gradient-to-r from-cocoa-850 via-cocoa-900 to-cocoa-850 border border-gold-400/30 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-card">
+                    <div class="space-y-2 text-center md:text-left">
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-gold-400 bg-gold-400/10 border border-gold-400/25 px-3 py-1 rounded-full">
+                            Bon Goût DZ • Tizi Ouzou
+                        </span>
+                        <h3 class="font-serif font-black text-2xl text-cream-50">En face de la SAA • Livraison disponible</h3>
+                        <p class="text-xs sm:text-sm text-cream-200/80 max-w-xl">
+                            Commandez directement via le panier ou retrouvez nos préparations du jour sur Instagram et TikTok <strong class="text-cream-50">@bongoutdz</strong>, ou au <strong class="font-mono text-gold-300">0552 86 99 79</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                        <a href="https://instagram.com/bongoutdz" target="_blank" rel="noopener" class="bg-cream-50 hover:bg-gold-200 text-cocoa-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl transition">
+                            Instagram @bongoutdz
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61585060934541&locale=fr_FR" target="_blank" rel="noopener" class="bg-cocoa-950 hover:bg-cocoa-800 border border-gold-400/40 text-cream-50 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl transition">
+                            Facebook
+                        </a>
+                        <a href="https://www.tiktok.com/@bongoutdz" target="_blank" rel="noopener" class="bg-cocoa-950 hover:bg-cocoa-800 border border-gold-400/40 text-gold-300 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl transition flex items-center gap-2">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
+                            <span>TikTok @bongoutdz</span>
+                        </a>
+                        <button onclick="navigateTo('infos')" class="bg-cocoa-800 hover:bg-cocoa-700 border border-gold-400/30 text-cream-50 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-2xl transition">
+                            Voir l'accès Maps
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VUE 2 : LA CARTE COMPLÈTE (100% CONFORME AU MENU OFFICIEL)        -->
+        <!-- ================================================================= -->
+        <section id="view-carte" class="view-panel">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Menu Officiel Bon Goût DZ</span>
+                        <h1 class="font-serif font-black text-3xl sm:text-4xl text-cream-50 mt-1">La Carte Complète</h1>
+                        <p class="text-xs sm:text-sm text-cream-200/75 mt-1">Touchez un article pour choisir sa texture, sa glace ou ajouter vos suppléments préférés.</p>
+                    </div>
+
+                    <!-- Barre de recherche -->
+                    <div class="relative w-full md:w-80">
+                        <input 
+                            type="text" 
+                            id="menu-search-input" 
+                            oninput="onMenuSearch()" 
+                            placeholder="Rechercher : Mordjene, Poutine, Cookies..." 
+                            class="w-full bg-cocoa-850 border border-gold-400/25 focus:border-gold-400 rounded-2xl pl-10 pr-4 py-3 text-sm text-cream-50 placeholder-cream-200/40 focus:outline-none transition"
+                        >
+                        <svg class="w-4 h-4 text-gold-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Onglets catégories horizontaux -->
+                <div id="menu-category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
+                    <!-- Généré par JS -->
+                </div>
+
+                <!-- Grille des produits -->
+                <div id="menu-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Généré par JS -->
+                </div>
+
+                <!-- État vide recherche / favoris -->
+                <div id="menu-empty-state" class="hidden text-center py-14 bg-cocoa-850 rounded-3xl border border-gold-400/15 px-4">
+                    <h3 id="menu-empty-title" class="font-serif font-bold text-xl text-cream-50">Aucun article trouvé</h3>
+                    <p id="menu-empty-desc" class="text-xs sm:text-sm text-cream-200/70 mt-1 max-w-md mx-auto">Essayez un autre mot-clé ou composez votre propre création sur-mesure.</p>
+                    <button onclick="resetMenuFilters()" class="mt-4 bg-gold-gradient text-cocoa-950 font-extrabold text-xs px-5 py-3 rounded-xl shadow-gold-sm">
+                        Afficher toute la carte
+                    </button>
+                </div>
+
+                <!-- Tableau récapitulatif des Suppléments Officiels -->
+                <div class="mt-14 bg-cocoa-850 border border-gold-400/25 rounded-3xl p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Tarifs Officiels</span>
+                            <h2 class="font-serif font-black text-2xl text-cream-50">Suppléments Fruits, Chocolats & Fruits Secs</h2>
+                        </div>
+                        <button onclick="navigateTo('composer')" class="self-start sm:self-auto bg-gold-gradient text-cocoa-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-gold-sm">
+                            ✨ Composer une Box Sur-Mesure →
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Fruits -->
+                        <div class="bg-cocoa-900 rounded-2xl p-5 border border-pistachio-500/25">
+                            <h3 class="font-extrabold text-xs uppercase tracking-wider text-pistachio-400 mb-3">Fruits</h3>
+                            <ul class="space-y-2.5 text-sm">
+                                <li class="flex justify-between items-center border-b border-white/5 pb-2"><span>Kiwi</span><span class="font-mono font-bold text-gold-400">200 DA</span></li>
+                                <li class="flex justify-between items-center"><span>Ananas</span><span class="font-mono font-bold text-gold-400">100 DA</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Chocolats & Gourmandises -->
+                        <div class="bg-cocoa-900 rounded-2xl p-5 border border-gold-400/25">
+                            <h3 class="font-extrabold text-xs uppercase tracking-wider text-gold-400 mb-3">Chocolats & Gourmandises</h3>
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>Nutella</span><span class="font-mono font-bold text-gold-300">200 DA</span></div>
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>Milka</span><span class="font-mono font-bold text-gold-300">200 DA</span></div>
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>Snickers</span><span class="font-mono font-bold text-gold-300">200 DA</span></div>
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>Bueno</span><span class="font-mono font-bold text-gold-300">200 DA</span></div>
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>B-Ready</span><span class="font-mono font-bold text-gold-300">250 DA</span></div>
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>M&amp;M's</span><span class="font-mono font-bold text-gold-300">150 DA</span></div>
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>Kinder</span><span class="font-mono font-bold text-gold-300">200 DA</span></div>
+                                <div class="flex justify-between border-b border-white/5 pb-1.5"><span>Oreo</span><span class="font-mono font-bold text-gold-300">250 DA</span></div>
+                                <div class="flex justify-between"><span>Raffaello</span><span class="font-mono font-bold text-gold-300">150 DA</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Fruits Secs -->
+                        <div class="bg-cocoa-900 rounded-2xl p-5 border border-gold-400/20">
+                            <h3 class="font-extrabold text-xs uppercase tracking-wider text-gold-300 mb-3">Fruits Secs</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex justify-between items-center border-b border-white/5 pb-1.5"><span>Pistache</span><span class="font-mono font-bold text-gold-400">300 DA</span></li>
+                                <li class="flex justify-between items-center border-b border-white/5 pb-1.5"><span>Cajou</span><span class="font-mono font-bold text-gold-400">200 DA</span></li>
+                                <li class="flex justify-between items-center border-b border-white/5 pb-1.5"><span>Amande</span><span class="font-mono font-bold text-gold-400">100 DA</span></li>
+                                <li class="flex justify-between items-center border-b border-white/5 pb-1.5"><span>Noix</span><span class="font-mono font-bold text-gold-400">100 DA</span></li>
+                                <li class="flex justify-between items-center"><span>Mélange fruits secs</span><span class="font-mono font-bold text-gold-400">100 DA</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VUE 3 : SUR-MESURE (COMPOSE TA BOX / CRÊPE)                       -->
+        <!-- ================================================================= -->
+        <section id="view-composer" class="view-panel">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+                <div class="mb-8">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Création Personnalisée</span>
+                    <h1 class="font-serif font-black text-3xl sm:text-4xl text-cream-50 mt-1">Compose ta Box ou Crêpe Sur-Mesure</h1>
+                    <p class="text-sm text-cream-200/75 mt-1">Choisis ta base officielle, précise la cuisson si c'est une crêpe et ajoute tes suppléments au choix.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Étapes de configuration -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- Étape 1 : Choix de la Base -->
+                        <div class="bg-cocoa-850 border border-gold-400/20 rounded-3xl p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="font-serif font-bold text-lg sm:text-xl text-cream-50 flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-full bg-gold-400 text-cocoa-950 font-sans font-black text-xs flex items-center justify-center">1</span>
+                                    Choisis ta Base
+                                </h2>
+                                <span class="text-xs font-bold text-gold-400">Obligatoire</span>
+                            </div>
+                            <div id="builder-bases-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Généré par JS -->
+                            </div>
+
+                            <!-- Sélecteur de texture si Crêpe sélectionnée -->
+                            <div id="builder-crepe-texture-box" class="hidden mt-4 pt-4 border-t border-white/10">
+                                <label class="text-xs font-extrabold uppercase tracking-wider text-gold-300 block mb-2">Texture de la crêpe :</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" onclick="setBuilderCrepeTexture('Croustillante')" id="b-tex-croust" class="py-2.5 rounded-xl text-xs font-extrabold transition">
+                                        Croustillante
+                                    </button>
+                                    <button type="button" onclick="setBuilderCrepeTexture('Moelleuse')" id="b-tex-moell" class="py-2.5 rounded-xl text-xs font-extrabold transition">
+                                        Moelleuse
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Étape 2 : Chocolats & Gourmandises -->
+                        <div class="bg-cocoa-850 border border-gold-400/20 rounded-3xl p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="font-serif font-bold text-lg sm:text-xl text-cream-50 flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-full bg-gold-400 text-cocoa-950 font-sans font-black text-xs flex items-center justify-center">2</span>
+                                    Chocolats & Gourmandises
+                                </h2>
+                                <span class="text-xs text-cream-200/60">Multi-choix</span>
+                            </div>
+                            <div id="builder-chocolates-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                <!-- Généré par JS -->
+                            </div>
+                        </div>
+
+                        <!-- Étape 3 : Fruits & Fruits Secs -->
+                        <div class="bg-cocoa-850 border border-gold-400/20 rounded-3xl p-5 sm:p-6 space-y-5">
+                            <div class="flex items-center justify-between">
+                                <h2 class="font-serif font-bold text-lg sm:text-xl text-cream-50 flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-full bg-pistachio-500 text-cocoa-950 font-sans font-black text-xs flex items-center justify-center">3</span>
+                                    Fruits & Fruits Secs
+                                </h2>
+                                <span class="text-xs text-cream-200/60">Optionnel</span>
+                            </div>
+
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-pistachio-400 block mb-2.5">Fruits</span>
+                                <div id="builder-fruits-grid" class="grid grid-cols-2 gap-2.5"></div>
+                            </div>
+
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-gold-300 block mb-2.5">Fruits Secs</span>
+                                <div id="builder-nuts-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Ticket Récapitulatif Sticky -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-24">
+                        <div class="bg-cocoa-850 border border-gold-400/40 rounded-3xl p-6 shadow-card space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">Ticket en direct</span>
+                                    <h3 id="builder-receipt-title" class="font-serif font-black text-xl text-cream-50 mt-0.5">Poutine fruits Sur-Mesure</h3>
+                                </div>
+                                <button onclick="resetBuilder()" class="text-xs text-cream-200/60 hover:text-gold-400 underline">
+                                    Réinitialiser
+                                </button>
+                            </div>
+
+                            <div>
+                                <label for="builder-custom-name" class="block text-xs font-bold text-cream-200/80 mb-1.5">Donner un nom à cette recette (facultatif) :</label>
+                                <input 
+                                    type="text" 
+                                    id="builder-custom-name" 
+                                    placeholder="Ex: Ma Poutine Kinder Pistache..." 
+                                    class="w-full bg-cocoa-950 border border-gold-400/25 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-sm text-cream-50 placeholder-cream-200/35 focus:outline-none"
+                                >
+                            </div>
+
+                            <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                                <div class="text-xs font-bold uppercase tracking-wider text-cream-200/50">Composition :</div>
+                                <div id="builder-receipt-lines" class="space-y-1.5 text-sm">
+                                    <!-- Généré par JS -->
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-white/10 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-bold text-cream-200">Total de votre création</span>
+                                    <span id="builder-receipt-total" class="font-mono font-black text-2xl text-gold-400">500 DA</span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                                    <button onclick="saveBuilderToFavorites()" class="sm:col-span-2 bg-cocoa-900 hover:bg-cocoa-800 border border-berry-500/40 text-berry-400 font-extrabold text-xs py-3.5 px-3 rounded-2xl transition flex items-center justify-center gap-1.5">
+                                        <span>❤️ Favori</span>
+                                    </button>
+                                    <button onclick="addBuilderToCart()" class="sm:col-span-3 bg-gold-gradient text-cocoa-950 font-extrabold text-sm py-3.5 px-4 rounded-2xl shadow-gold-sm hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2 btn-sheen">
+                                        <span>Ajouter au panier</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VUE 4 : MES FAVORIS (PERSISTANTS & COMMANDE RAPIDE)               -->
+        <!-- ================================================================= -->
+        <section id="view-favoris" class="view-panel">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+                
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-berry-400">Espace Personnel</span>
+                        <h1 class="font-serif font-black text-3xl sm:text-4xl text-cream-50 mt-1">Mes Favoris Bon Goût</h1>
+                        <p class="text-xs sm:text-sm text-cream-200/75 mt-1">Retrouvez vos produits préférés et vos créations sur-mesure sauvegardées sur cet appareil.</p>
+                    </div>
+
+                    <button id="fav-add-all-btn" onclick="addAllFavoritesToCart()" class="hidden bg-gold-gradient text-cocoa-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl shadow-gold-sm hover:brightness-105 transition self-start sm:self-auto">
+                        Tout ajouter au panier →
+                    </button>
+                </div>
+
+                <!-- Liste des favoris -->
+                <div id="favorites-view-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Généré par JS -->
+                </div>
+
+                <!-- État vide Favoris -->
+                <div id="favorites-empty-state" class="hidden bg-cocoa-850 border border-gold-400/20 rounded-3xl p-8 sm:p-12 text-center max-w-xl mx-auto space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-berry-500/15 border border-berry-500/30 flex items-center justify-center text-3xl mx-auto">
+                        🤍
+                    </div>
+                    <h2 class="font-serif font-bold text-2xl text-cream-50">Aucun favori enregistré pour le moment</h2>
+                    <p class="text-xs sm:text-sm text-cream-200/75 leading-relaxed">
+                        Touchez le cœur <span class="text-berry-400 font-bold">❤️</span> sur n'importe quel article de la carte ou sauvegardez votre box sur-mesure pour la retrouver ici en 1 clic lors de votre prochaine envie sucrée.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button onclick="navigateTo('carte')" class="bg-gold-gradient text-cocoa-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-gold-sm">
+                            Parcourir la Carte
+                        </button>
+                        <button onclick="navigateTo('composer')" class="bg-cocoa-900 hover:bg-cocoa-800 border border-gold-400/30 text-cream-50 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-2xl">
+                            Créer une Box Sur-Mesure
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VUE 5 : INFOS & ACCÈS (TIZI OUZOU, CONTACTS & QR CODE COMPTOIR)   -->
+        <!-- ================================================================= -->
+        <section id="view-infos" class="view-panel">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+                
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Nous Rejoindre</span>
+                    <h1 class="font-serif font-black text-3xl sm:text-4xl text-cream-50 mt-1">Infos & Accès à Tizi Ouzou</h1>
+                    <p class="text-sm text-cream-200/75 mt-1">Sur place, à emporter devant la SAA ou en livraison à domicile.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Coordonnées & Liens Directs -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="bg-cocoa-850 border border-gold-400/20 rounded-3xl p-6 space-y-5">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-gold-400/15 border border-gold-400/30 flex items-center justify-center text-lg shrink-0">📍</div>
+                                <div class="flex-1">
+                                    <h2 class="font-bold text-base text-cream-50">Adresse de la Boutique</h2>
+                                    <p class="text-sm text-cream-200/85 mt-0.5">En face de la SAA, Tizi Ouzou</p>
+                                    <div class="flex flex-wrap items-center gap-2 mt-2">
+                                        <span class="text-xs font-mono text-gold-300 bg-cocoa-950 px-2.5 py-1 rounded-lg border border-gold-400/20">P22R+6QJ, Tizi Ouzou</span>
+                                        <button onclick="copyShopAddress()" class="text-xs font-bold text-cream-200/75 hover:text-gold-400 underline">Copier l'adresse</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-gold-400/15 border border-gold-400/30 flex items-center justify-center text-lg shrink-0">🕒</div>
+                                <div class="flex-1">
+                                    <h2 class="font-bold text-base text-cream-50">Horaires d'Ouverture</h2>
+                                    <div class="text-sm text-cream-200/85 mt-1 space-y-1">
+                                        <div class="flex justify-between items-center gap-4 border-b border-white/5 pb-1">
+                                            <span>Samedi – Jeudi</span>
+                                            <span class="font-mono font-bold text-gold-300">11h00 – 00h00 (Minuit)</span>
+                                        </div>
+                                        <div class="flex justify-between items-center gap-4">
+                                            <span>Vendredi</span>
+                                            <span class="font-mono font-bold text-gold-300">14h00 – 00h00 (Minuit)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-pistachio-500/15 border border-pistachio-500/30 flex items-center justify-center text-lg shrink-0">🛵</div>
+                                <div>
+                                    <h2 class="font-bold text-base text-cream-50">Modes de Service</h2>
+                                    <p class="text-sm text-cream-200/80 mt-0.5">Livraison disponible à Tizi Ouzou, retrait rapide à emporter ou dégustation sur place.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-gold-400/15 border border-gold-400/30 flex items-center justify-center text-lg shrink-0">📞</div>
+                                <div>
+                                    <h2 class="font-bold text-base text-cream-50">Téléphone & WhatsApp</h2>
+                                    <p class="font-mono font-bold text-base text-gold-400 mt-0.5">0552 86 99 79</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                <a href="https://wa.me/213552869979" target="_blank" rel="noopener" class="bg-gradient-to-r from-emerald-600 to-green-600 hover:brightness-105 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl text-center transition">
+                                    Écrire sur WhatsApp
+                                </a>
+                                <a href="tel:+213552869979" class="bg-gold-gradient text-cocoa-950 font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl text-center shadow-gold-sm hover:brightness-105 transition">
+                                    Appeler 0552 86 99 79
+                                </a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=P22R%2B6QJ+Tizi+Ouzou" target="_blank" rel="noopener" class="bg-cocoa-900 hover:bg-cocoa-800 border border-gold-400/30 text-cream-50 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-2xl text-center transition">
+                                    Itinéraire Google Maps →
+                                </a>
+                                <a href="https://instagram.com/bongoutdz" target="_blank" rel="noopener" class="bg-cocoa-900 hover:bg-cocoa-800 border border-gold-400/30 text-gold-300 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-2xl text-center transition">
+                                    Instagram @bongoutdz →
+                                </a>
+                                <a href="https://www.facebook.com/profile.php?id=61585060934541&locale=fr_FR" target="_blank" rel="noopener" class="bg-cocoa-900 hover:bg-cocoa-800 border border-gold-400/30 text-cream-50 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-2xl text-center transition">
+                                    Facebook →
+                                </a>
+                                <a href="https://www.tiktok.com/@bongoutdz" target="_blank" rel="noopener" class="bg-cocoa-900 hover:bg-cocoa-800 border border-gold-400/30 text-cream-50 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-2xl text-center transition">
+                                    TikTok @bongoutdz →
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Carte Google Maps intégrée -->
+                        <div class="bg-cocoa-850 border border-gold-400/20 rounded-3xl overflow-hidden shadow-card">
+                            <div class="h-64 w-full bg-cocoa-900">
+                                <iframe 
+                                    title="Localisation Bon Goût DZ Tizi Ouzou"
+                                    src="https://www.google.com/maps?q=P22R%2B6QJ+Tizi+Ouzou&output=embed" 
+                                    class="w-full h-full border-0"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte QR Code Comptoir & Partage -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-gradient-to-br from-cocoa-850 via-cocoa-900 to-cocoa-950 border border-gold-400/35 rounded-3xl p-6 sm:p-8 shadow-card space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Pass Digital & Comptoir</span>
+                                <h2 class="font-serif font-black text-2xl text-cream-50 mt-0.5">Carte QR Bon Goût DZ</h2>
+                                <p class="text-xs sm:text-sm text-cream-200/75 mt-1">
+                                    Scannez ou partagez cette fiche pour accéder instantanément à la carte interactive et commander depuis votre téléphone.
+                                </p>
+                            </div>
+
+                            <!-- Visuel QR Code haute netteté -->
+                            <div class="bg-cocoa-950 border border-gold-400/25 rounded-3xl p-6 flex flex-col items-center text-center space-y-4">
+                                <div class="bg-cream-50 p-3.5 rounded-2xl shadow-xl">
+                                    <svg viewBox="0 0 37 37" width="184" height="184" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR Code WhatsApp Bon Goût DZ" class="w-40 h-40 sm:w-44 sm:h-44 block"><rect width="37" height="37" fill="#FFF8F0"/><g fill="#120A06"><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="17" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="19" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="25" y="2" width="1" height="1"/><rect x="26" y="2" width="1" height="1"/><rect x="28" y="2" width="1" height="1"/><rect x="29" y="2" width="1" height="1"/><rect x="30" y="2" width="1" height="1"/><rect x="31" y="2" width="1" height="1"/><rect x="32" y="2" width="1" height="1"/><rect x="33" y="2" width="1" height="1"/><rect x="34" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="34" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="19" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="28" y="4" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="32" y="4" width="1" height="1"/><rect x="34" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="21" y="5" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="23" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="31" y="5" width="1" height="1"/><rect x="32" y="5" width="1" height="1"/><rect x="34" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="26" y="6" width="1" height="1"/><rect x="28" y="6" width="1" height="1"/><rect x="30" y="6" width="1" height="1"/><rect x="31" y="6" width="1" height="1"/><rect x="32" y="6" width="1" height="1"/><rect x="34" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="12" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="22" y="7" width="1" height="1"/><rect x="24" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="34" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="26" y="8" width="1" height="1"/><rect x="28" y="8" width="1" height="1"/><rect x="29" y="8" width="1" height="1"/><rect x="30" y="8" width="1" height="1"/><rect x="31" y="8" width="1" height="1"/><rect x="32" y="8" width="1" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="34" y="8" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="26" y="9" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/><rect x="29" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="32" y="10" width="1" height="1"/><rect x="34" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="28" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="31" y="11" width="1" height="1"/><rect x="32" y="11" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="28" y="12" width="1" height="1"/><rect x="30" y="12" width="1" height="1"/><rect x="32" y="12" width="1" height="1"/><rect x="33" y="12" width="1" height="1"/><rect x="34" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="31" y="13" width="1" height="1"/><rect x="32" y="13" width="1" height="1"/><rect x="34" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="23" y="14" width="1" height="1"/><rect x="25" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/><rect x="31" y="14" width="1" height="1"/><rect x="33" y="14" width="1" height="1"/><rect x="34" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/><rect x="24" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="32" y="15" width="1" height="1"/><rect x="33" y="15" width="1" height="1"/><rect x="34" y="15" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="25" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/><rect x="28" y="16" width="1" height="1"/><rect x="31" y="16" width="1" height="1"/><rect x="32" y="16" width="1" height="1"/><rect x="33" y="16" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="12" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/><rect x="28" y="17" width="1" height="1"/><rect x="29" y="17" width="1" height="1"/><rect x="32" y="17" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="25" y="18" width="1" height="1"/><rect x="26" y="18" width="1" height="1"/><rect x="27" y="18" width="1" height="1"/><rect x="29" y="18" width="1" height="1"/><rect x="30" y="18" width="1" height="1"/><rect x="31" y="18" width="1" height="1"/><rect x="32" y="18" width="1" height="1"/><rect x="34" y="18" width="1" height="1"/><rect x="2" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="11" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="27" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="31" y="19" width="1" height="1"/><rect x="32" y="19" width="1" height="1"/><rect x="33" y="19" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="7" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="15" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/><rect x="29" y="20" width="1" height="1"/><rect x="30" y="20" width="1" height="1"/><rect x="32" y="20" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/><rect x="29" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="31" y="21" width="1" height="1"/><rect x="32" y="21" width="1" height="1"/><rect x="33" y="21" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="7" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="23" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="25" y="22" width="1" height="1"/><rect x="29" y="22" width="1" height="1"/><rect x="31" y="22" width="1" height="1"/><rect x="2" y="23" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="26" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/><rect x="30" y="23" width="1" height="1"/><rect x="31" y="23" width="1" height="1"/><rect x="34" y="23" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="7" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="9" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="27" y="24" width="1" height="1"/><rect x="29" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="33" y="24" width="1" height="1"/><rect x="2" y="25" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="17" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="26" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="30" y="25" width="1" height="1"/><rect x="31" y="25" width="1" height="1"/><rect x="34" y="25" width="1" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="4" y="26" width="1" height="1"/><rect x="5" y="26" width="1" height="1"/><rect x="7" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="15" y="26" width="1" height="1"/><rect x="17" y="26" width="1" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="20" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="27" y="26" width="1" height="1"/><rect x="28" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="30" y="26" width="1" height="1"/><rect x="32" y="26" width="1" height="1"/><rect x="34" y="26" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/><rect x="30" y="27" width="1" height="1"/><rect x="32" y="27" width="1" height="1"/><rect x="2" y="28" width="1" height="1"/><rect x="3" y="28" width="1" height="1"/><rect x="4" y="28" width="1" height="1"/><rect x="5" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="8" y="28" width="1" height="1"/><rect x="11" y="28" width="1" height="1"/><rect x="13" y="28" width="1" height="1"/><rect x="17" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="22" y="28" width="1" height="1"/><rect x="23" y="28" width="1" height="1"/><rect x="25" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="32" y="28" width="1" height="1"/><rect x="33" y="28" width="1" height="1"/><rect x="34" y="28" width="1" height="1"/><rect x="2" y="29" width="1" height="1"/><rect x="8" y="29" width="1" height="1"/><rect x="10" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="16" y="29" width="1" height="1"/><rect x="17" y="29" width="1" height="1"/><rect x="22" y="29" width="1" height="1"/><rect x="23" y="29" width="1" height="1"/><rect x="24" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="30" y="29" width="1" height="1"/><rect x="31" y="29" width="1" height="1"/><rect x="32" y="29" width="1" height="1"/><rect x="34" y="29" width="1" height="1"/><rect x="2" y="30" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="6" y="30" width="1" height="1"/><rect x="8" y="30" width="1" height="1"/><rect x="10" y="30" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="20" y="30" width="1" height="1"/><rect x="23" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="29" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="31" y="30" width="1" height="1"/><rect x="33" y="30" width="1" height="1"/><rect x="34" y="30" width="1" height="1"/><rect x="2" y="31" width="1" height="1"/><rect x="4" y="31" width="1" height="1"/><rect x="5" y="31" width="1" height="1"/><rect x="6" y="31" width="1" height="1"/><rect x="8" y="31" width="1" height="1"/><rect x="10" y="31" width="1" height="1"/><rect x="11" y="31" width="1" height="1"/><rect x="13" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="16" y="31" width="1" height="1"/><rect x="17" y="31" width="1" height="1"/><rect x="18" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="23" y="31" width="1" height="1"/><rect x="24" y="31" width="1" height="1"/><rect x="25" y="31" width="1" height="1"/><rect x="26" y="31" width="1" height="1"/><rect x="27" y="31" width="1" height="1"/><rect x="30" y="31" width="1" height="1"/><rect x="32" y="31" width="1" height="1"/><rect x="33" y="31" width="1" height="1"/><rect x="2" y="32" width="1" height="1"/><rect x="4" y="32" width="1" height="1"/><rect x="5" y="32" width="1" height="1"/><rect x="6" y="32" width="1" height="1"/><rect x="8" y="32" width="1" height="1"/><rect x="10" y="32" width="1" height="1"/><rect x="11" y="32" width="1" height="1"/><rect x="15" y="32" width="1" height="1"/><rect x="16" y="32" width="1" height="1"/><rect x="19" y="32" width="1" height="1"/><rect x="21" y="32" width="1" height="1"/><rect x="26" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="29" y="32" width="1" height="1"/><rect x="31" y="32" width="1" height="1"/><rect x="32" y="32" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="8" y="33" width="1" height="1"/><rect x="10" y="33" width="1" height="1"/><rect x="11" y="33" width="1" height="1"/><rect x="12" y="33" width="1" height="1"/><rect x="13" y="33" width="1" height="1"/><rect x="14" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="21" y="33" width="1" height="1"/><rect x="22" y="33" width="1" height="1"/><rect x="23" y="33" width="1" height="1"/><rect x="24" y="33" width="1" height="1"/><rect x="26" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="28" y="33" width="1" height="1"/><rect x="30" y="33" width="1" height="1"/><rect x="32" y="33" width="1" height="1"/><rect x="2" y="34" width="1" height="1"/><rect x="3" y="34" width="1" height="1"/><rect x="4" y="34" width="1" height="1"/><rect x="5" y="34" width="1" height="1"/><rect x="6" y="34" width="1" height="1"/><rect x="7" y="34" width="1" height="1"/><rect x="8" y="34" width="1" height="1"/><rect x="11" y="34" width="1" height="1"/><rect x="12" y="34" width="1" height="1"/><rect x="14" y="34" width="1" height="1"/><rect x="18" y="34" width="1" height="1"/><rect x="19" y="34" width="1" height="1"/><rect x="20" y="34" width="1" height="1"/><rect x="21" y="34" width="1" height="1"/><rect x="22" y="34" width="1" height="1"/><rect x="25" y="34" width="1" height="1"/><rect x="28" y="34" width="1" height="1"/><rect x="29" y="34" width="1" height="1"/><rect x="31" y="34" width="1" height="1"/><rect x="32" y="34" width="1" height="1"/><rect x="33" y="34" width="1" height="1"/></g></svg>
+                                </div>
+                                <div>
+                                    <div class="font-serif font-black text-lg text-gold-gradient">BON GOÛT DZ</div>
+                                    <div class="text-xs text-cream-200/80 font-medium">Le goût du bonheur • @bongoutdz</div>
+                                    <div class="text-xs font-mono text-gold-300 mt-1">En face de la SAA <samp>
+                                    </samp>A, Tizi Ouzou • 0552 86 99 79</div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button onclick="shareShopOnWhatsApp()" class="bg-gold-gradient text-cocoa-950 font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-gold-sm hover:brightness-105 transition">
+                                    Partager sur WhatsApp
+                                </button>
+                                <button onclick="copyShopSummary()" class="bg-cocoa-800 hover:bg-cocoa-700 border border-gold-400/30 text-cream-50 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-2xl transition">
+                                    📋 Copier la fiche boutique
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer class="bg-cocoa-900 border-t border-gold-400/15 py-8 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-serif font-black text-lg text-gold-gradient">BON GOÛT DZ</span>
+                <p class="text-xs text-cream-200/65 mt-0.5">Le goût du bonheur • En face de la SAA, Tizi Ouzou (P22R+6QJ) • 0552 86 99 79</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-cream-200/75">
+                <button onclick="navigateTo('accueil')" class="hover:text-gold-400">Accueil</button>
+                <button onclick="navigateTo('carte')" class="hover:text-gold-400">La Carte</button>
+                <button onclick="navigateTo('composer')" class="hover:text-gold-400">Sur-Mesure</button>
+                <button onclick="navigateTo('favoris')" class="hover:text-gold-400">Favoris</button>
+                <button onclick="navigateTo('infos')" class="hover:text-gold-400">Infos & Accès</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BARRE FLOTTANTE PANIER MOBILE ==================== -->
+    <div id="mobile-floating-cart" class="fixed bottom-[72px] left-3 right-3 z-30 lg:hidden hidden">
+        <button onclick="openCartDrawer()" class="w-full bg-gold-gradient text-cocoa-950 font-extrabold py-3.5 px-4 rounded-2xl shadow-gold flex items-center justify-between border border-gold-200/60">
+            <div class="flex items-center gap-2.5">
+                <span id="mob-cart-count" class="bg-cocoa-950 text-gold-400 font-mono text-xs font-black px-2.5 py-1 rounded-lg">0</span>
+                <span class="text-sm">Voir mon panier</span>
+            </div>
+            <span id="mob-cart-total" class="font-mono font-black text-base">0 DA →</span>
+        </button>
+    </div>
+
+    <!-- ==================== BARRE DE NAVIGATION BASSE MOBILE (STYLE APP NATIVE) ==================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-cocoa-950/95 backdrop-blur-xl border-t border-gold-400/20 px-1 py-1.5">
+        <div class="grid grid-cols-5 gap-1">
+            <button data-mob-nav="accueil" onclick="navigateTo('accueil')" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <span class="text-base leading-none mb-1">🏠</span>
+                <span>Accueil</span>
+            </button>
+            <button data-mob-nav="carte" onclick="navigateTo('carte')" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <span class="text-base leading-none mb-1">📖</span>
+                <span>La Carte</span>
+            </button>
+            <button data-mob-nav="composer" onclick="navigateTo('composer')" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <span class="text-base leading-none mb-1">✨</span>
+                <span>Sur-Mesure</span>
+            </button>
+            <button data-mob-nav="favoris" onclick="navigateTo('favoris')" class="mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <span class="text-base leading-none mb-1">❤️</span>
+                <span>Favoris</span>
+                <span id="mob-fav-dot" class="hidden absolute top-1 right-3.5 w-2 h-2 rounded-full bg-berry-500"></span>
+            </button>
+            <button data-mob-nav="infos" onclick="navigateTo('infos')" class="mob-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+                <span class="text-base leading-none mb-1">📍</span>
+                <span>Infos</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MODALE PERSONNALISATION ARTICLE (BOTTOM SHEET) ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-cocoa-900 border-t sm:border border-gold-400/35 rounded-t-3xl sm:rounded-3xl w-full max-w-xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            
+            <!-- Visuel & En-tête -->
+            <div class="relative h-48 sm:h-52 shrink-0 bg-gradient-to-br from-cocoa-800 to-cocoa-950">
+                <img id="pmodal-img" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-cocoa-900 via-cocoa-900/35 to-transparent"></div>
+                
+                <div class="absolute top-4 right-4 flex items-center gap-2">
+                    <button id="pmodal-fav-btn" onclick="toggleFavoriteFromModal()" aria-label="Ajouter aux favoris" class="w-10 h-10 rounded-full bg-cocoa-950/85 text-lg flex items-center justify-center border border-white/15 hover:scale-105 transition">
+                        🤍
+                    </button>
+                    <button onclick="closeProductModal()" aria-label="Fermer" class="w-10 h-10 rounded-full bg-cocoa-950/85 text-cream-50 hover:text-gold-400 flex items-center justify-center border border-white/15 font-bold">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="absolute bottom-3 left-5 right-5">
+                    <span id="pmodal-cat" class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-gold-400 text-cocoa-950 uppercase mb-1">Catégorie</span>
+                    <h3 id="pmodal-title" class="font-serif font-black text-2xl text-cream-50">Article</h3>
+                </div>
+            </div>
+
+            <!-- Corps de personnalisation -->
+            <div class="p-5 overflow-y-auto space-y-5 flex-1">
+                <p id="pmodal-desc" class="text-xs sm:text-sm text-cream-200/80 leading-relaxed"></p>
+
+                <!-- Options spécifiques (Texture crêpe ou Parfums glace) -->
+                <div id="pmodal-specific-options" class="space-y-3"></div>
+
+                <!-- Suppléments officiels -->
+                <div id="pmodal-supplements-box" class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <h4 class="font-extrabold text-xs text-gold-400 uppercase tracking-wider">Suppléments Officiels</h4>
+                        <span class="text-[11px] text-cream-200/60">Optionnel</span>
+                    </div>
+
+                    <div id="pmodal-supplements-sections" class="space-y-4">
+                        <!-- Généré par JS par groupe (Fruits, Chocolats, Fruits secs) -->
+                    </div>
+                </div>
+
+                <!-- Note spéciale optionnelle -->
+                <div>
+                    <label for="pmodal-note-input" class="block text-xs font-bold text-cream-200/75 mb-1.5">Précision sur cet article (facultatif) :</label>
+                    <input type="text" id="pmodal-note-input" placeholder="Ex: Bien croustillante, sans amandes..." class="w-full bg-cocoa-950 border border-white/10 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-cream-50 placeholder-cream-200/35 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Pied de modale -->
+            <div class="p-4 sm:p-5 bg-cocoa-950 border-t border-gold-400/20 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center bg-cocoa-850 border border-gold-400/25 rounded-xl p-1">
+                    <button onclick="changeModalQty(-1)" class="w-9 h-9 rounded-lg hover:bg-cocoa-700 font-black text-lg text-gold-400">−</button>
+                    <span id="pmodal-qty" class="w-9 text-center font-mono font-bold text-base">1</span>
+                    <button onclick="changeModalQty(1)" class="w-9 h-9 rounded-lg hover:bg-cocoa-700 font-black text-lg text-gold-400">+</button>
+                </div>
+
+                <button onclick="submitModalToCart()" class="flex-1 bg-gold-gradient text-cocoa-950 font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-2xl shadow-gold-sm hover:brightness-105 active:scale-95 transition flex items-center justify-between">
+                    <span>Ajouter au panier</span>
+                    <span id="pmodal-total-price" class="font-mono font-black">0 DA</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TIROIR PANIER & TUNNEL WHATSAPP ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm">
+        <div class="absolute inset-0" onclick="closeCartDrawer()"></div>
+
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cocoa-900 border-l border-gold-400/30 flex flex-col shadow-2xl">
+            
+            <!-- Header Panier -->
+            <div class="p-5 bg-cocoa-950 border-b border-gold-400/20 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-serif font-black text-xl text-cream-50">Votre Panier</h3>
+                    <p class="text-[11px] text-gold-400 font-semibold">Bon Goût DZ • Le goût du bonheur</p>
+                </div>
+                <button onclick="closeCartDrawer()" aria-label="Fermer le panier" class="w-9 h-9 rounded-xl bg-cocoa-850 hover:bg-cocoa-700 text-cream-50 flex items-center justify-center font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Contenu Panier -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-5">
+                <div id="cart-items-list" class="space-y-3">
+                    <!-- Généré par JS -->
+                </div>
+
+                <!-- Suggestion d'accompagnement -->
+                <div id="cart-pairing-box" class="hidden bg-cocoa-850 border border-gold-400/20 rounded-2xl p-4 space-y-2.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-gold-300">Accompagner votre commande</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="quickAddMenuItem('milkshake-nutella')" class="bg-cocoa-900 hover:bg-cocoa-800 border border-white/10 rounded-xl p-2.5 text-left transition">
+                            <div class="font-bold text-xs text-cream-50">Milkshake Nutella</div>
+                            <div class="font-mono text-[11px] text-gold-400 font-bold mt-0.5">+ 500 DA</div>
+                        </button>
+                        <button type="button" onclick="quickAddMenuItem('glace-boule')" class="bg-cocoa-900 hover:bg-cocoa-800 border border-white/10 rounded-xl p-2.5 text-left transition">
+                            <div class="font-bold text-xs text-cream-50">Glace (1 boule)</div>
+                            <div class="font-mono text-[11px] text-gold-400 font-bold mt-0.5">+ 80 DA</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formulaire de commande -->
+                <div id="cart-checkout-form" class="hidden bg-cocoa-850 border border-gold-400/20 rounded-2xl p-4 space-y-3.5">
+                    <h4 class="font-extrabold text-xs uppercase tracking-wider text-gold-400">Mode de réception</h4>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="setOrderMode('livraison')" id="mode-btn-livraison" class="order-mode-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border text-center transition">
+                            🛵 Livraison
+                        </button>
+                        <button type="button" onclick="setOrderMode('emporter')" id="mode-btn-emporter" class="order-mode-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border text-center transition">
+                            🛍️ À emporter
+                        </button>
+                        <button type="button" onclick="setOrderMode('surplace')" id="mode-btn-surplace" class="order-mode-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border text-center transition">
+                            🪑 Sur place
+                        </button>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <input type="text" id="checkout-name" placeholder="Votre nom / prénom *" class="w-full bg-cocoa-950 border border-white/10 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-cream-50 focus:outline-none">
+                        <input type="tel" id="checkout-phone" placeholder="Votre numéro de téléphone *" class="w-full bg-cocoa-950 border border-white/10 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-cream-50 focus:outline-none">
+                        <div id="checkout-address-group">
+                            <input type="text" id="checkout-address" placeholder="Quartier / Point de repère à Tizi Ouzou *" class="w-full bg-cocoa-950 border border-white/10 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-cream-50 focus:outline-none">
+                        </div>
+                        <input type="text" id="checkout-notes" placeholder="Note globale (ex: heure souhaitée, interphone...)" class="w-full bg-cocoa-950 border border-white/10 focus:border-gold-400 rounded-xl px-3.5 py-2.5 text-xs text-cream-50 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pied Panier -->
+            <div id="cart-drawer-footer" class="hidden p-5 bg-cocoa-950 border-t border-gold-400/20 space-y-3 shrink-0">
+                <div class="flex justify-between items-center text-base font-black text-cream-50">
+                    <span>Total estimé</span>
+                    <span id="cart-footer-total" class="font-mono text-gold-400 text-xl">0 DA</span>
+                </div>
+
+                <button id="whatsapp-order-btn" onclick="submitOrderWhatsApp()" class="w-full bg-gradient-to-r from-emerald-600 to-green-600 hover:brightness-105 text-white font-extrabold text-sm sm:text-base py-4 px-5 rounded-2xl shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
+                    <span>Commander sur WhatsApp</span>
+                </button>
+
+                <button onclick="copyOrderTicket()" class="w-full bg-cocoa-850 hover:bg-cocoa-800 border border-gold-400/25 text-cream-200 font-bold text-xs py-2.5 px-4 rounded-xl transition">
+                    📋 Copier le ticket de commande
+                </button>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- ==================== ZONE NOTIFICATIONS TOAST ==================== -->
+    <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none space-y-2"></div>
+
+    <!-- ==================== JAVASCRIPT APPLICATIF COMPLET ==================== -->
+    <script>
+        /* =====================================================================
+           1. DONNÉES EXACTES DU MENU OFFICIEL BON GOÛT DZ (PRIX EN DA)
+           ===================================================================== */
+        const MENU_CATEGORIES = [
+            { id: 'all', label: 'Tout', icon: '🍫' },
+            { id: 'favorites', label: 'Favoris', icon: '❤️' },
+            { id: 'poutine', label: 'Poutine', icon: '🥣' },
+            { id: 'pancake', label: 'Pancake', icon: '🥞' },
+            { id: 'gaufre', label: 'Gaufre', icon: '🧇' },
+            { id: 'crepe', label: 'Crêpes', icon: '🌯' },
+            { id: 'cheesecake', label: 'Cheesecake', icon: '🍰' },
+            { id: 'cookies', label: 'Box Cookies', icon: '🍪' },
+            { id: 'boissons', label: 'Boissons', icon: '🥤' },
+            { id: 'glaces', label: 'Glaces', icon: '🍨' }
+        ];
+
+        const MENU_ITEMS = [
+            // 1. POUTINE
+            {
+                id: 'poutine-fruits',
+                name: 'Poutine fruits',
+                category: 'poutine',
+                categoryLabel: 'Poutine',
+                price: 500,
+                signature: false,
+                allowSupplements: true,
+                description: 'Base gourmande généreuse garnie de fruits frais de saison et coulis chocolat fondant.',
+                image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'poutine-bon-gout',
+                name: 'Poutine Bon Goût',
+                category: 'poutine',
+                categoryLabel: 'Poutine',
+                price: 1500,
+                signature: true,
+                allowSupplements: true,
+                description: 'La signature ultime ultra-généreuse : fruits frais, chocolats premium, fruits secs croquants et nappages fondants.',
+                image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // 2. PANCAKE
+            {
+                id: 'pancake-fruits',
+                name: 'Pancake fruits',
+                category: 'pancake',
+                categoryLabel: 'Pancake',
+                price: 400,
+                signature: false,
+                allowSupplements: true,
+                description: 'Pancakes moelleux dorés à la minute, accompagnés de fruits frais et d’un filet de chocolat.',
+                image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'pancake-bon-gout',
+                name: 'Pancake Bon Goût',
+                category: 'pancake',
+                categoryLabel: 'Pancake',
+                price: 1400,
+                signature: true,
+                allowSupplements: true,
+                description: 'Tour de pancakes moelleux noyée sous le chocolat fondant, éclats de chocolats, fruits secs et fruits frais.',
+                image: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // 3. GAUFRE
+            {
+                id: 'gaufre-fruits',
+                name: 'Gaufre fruits',
+                category: 'gaufre',
+                categoryLabel: 'Gaufre',
+                price: 500,
+                signature: false,
+                allowSupplements: true,
+                description: 'Gaufre croustillante à l’extérieur et fondante à l’intérieur, garnie de fruits frais et chocolat.',
+                image: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'gaufre-bon-gout',
+                name: 'Gaufre Bon Goût',
+                category: 'gaufre',
+                categoryLabel: 'Gaufre',
+                price: 1000,
+                signature: true,
+                allowSupplements: true,
+                description: 'Gaufre signature généreusement garnie de chocolats, fruits secs torréfiés, fruits frais et nappage gourmand.',
+                image: 'https://images.unsplash.com/photo-1558584724-0e4d32ca55a4?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // 4. CRÊPE CROUSTILLANTE / MOELLEUSE
+            {
+                id: 'crepe-mordjene',
+                name: 'Crêpe Mordjene',
+                category: 'crepe',
+                categoryLabel: 'Crêpe',
+                price: 300,
+                signature: false,
+                allowSupplements: true,
+                isCrepe: true,
+                description: 'Crêpe croustillante ou moelleuse nappée de crème El Mordjene onctueuse.',
+                image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'crepe-mordjene-banane',
+                name: 'Crêpe Mordjene banane',
+                category: 'crepe',
+                categoryLabel: 'Crêpe',
+                price: 350,
+                signature: false,
+                allowSupplements: true,
+                isCrepe: true,
+                description: 'Crêpe croustillante ou moelleuse à la crème El Mordjene et rondelles de banane fraîche.',
+                image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'crepe-mordjene-fraise-banane',
+                name: 'Crêpe Mordjene fraise banane',
+                category: 'crepe',
+                categoryLabel: 'Crêpe',
+                price: 400,
+                signature: false,
+                allowSupplements: true,
+                isCrepe: true,
+                description: 'Crêpe croustillante ou moelleuse garnie d’El Mordjene, fraises fraîches et banane.',
+                image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'crepe-ananas',
+                name: 'Crêpe ananas',
+                category: 'crepe',
+                categoryLabel: 'Crêpe',
+                price: 450,
+                signature: false,
+                allowSupplements: true,
+                isCrepe: true,
+                description: 'Crêpe croustillante ou moelleuse garnie de morceaux d’ananas sucrés et nappage.',
+                image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'crepe-chocolat',
+                name: 'Crêpe chocolat',
+                category: 'crepe',
+                categoryLabel: 'Crêpe',
+                price: 500,
+                signature: false,
+                allowSupplements: true,
+                isCrepe: true,
+                description: 'Crêpe croustillante ou moelleuse généreusement nappée de chocolat fondant.',
+                image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'crepe-bon-gout',
+                name: 'Crêpe Bon Goût',
+                category: 'crepe',
+                categoryLabel: 'Crêpe',
+                price: 750,
+                signature: true,
+                allowSupplements: true,
+                isCrepe: true,
+                description: 'Crêpe signature ultra-garnie : chocolats, fruits frais et fruits secs croquants.',
+                image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // 5. CHEESECAKE SAN SEBASTIÁN
+            {
+                id: 'cheesecake-san-sebastian',
+                name: 'Part de Cheesecake San Sebastián',
+                category: 'cheesecake',
+                categoryLabel: 'Cheesecake',
+                price: 350,
+                signature: true,
+                allowSupplements: true,
+                description: 'Cheesecake basque crémeux caramélisé au cœur fondant, servi avec coulis chocolat.',
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // 6. BOX COOKIES
+            {
+                id: 'box-cookies',
+                name: 'Box cookies',
+                category: 'cookies',
+                categoryLabel: 'Box Cookies',
+                price: 400,
+                signature: false,
+                allowSupplements: true,
+                description: 'Assortiment de mini-cookies moelleux aux pépites de chocolat nappés de sauces gourmandes.',
+                image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'box-cookies-glace',
+                name: 'Box cookies + glace',
+                category: 'cookies',
+                categoryLabel: 'Box Cookies',
+                price: 500,
+                signature: true,
+                allowSupplements: true,
+                description: 'Box cookies tièdes accompagnée d’une boule de glace onctueuse et coulis chocolat.',
+                image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // 7. BOISSONS
+            {
+                id: 'canette',
+                name: 'Canette',
+                category: 'boissons',
+                categoryLabel: 'Boissons',
+                price: 100,
+                signature: false,
+                allowSupplements: false,
+                description: 'Canette fraîche servie bien glacée.',
+                image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'eau-500ml',
+                name: 'Eau 500 ml',
+                category: 'boissons',
+                categoryLabel: 'Boissons',
+                price: 50,
+                signature: false,
+                allowSupplements: false,
+                description: 'Bouteille d’eau minérale fraîche 500 ml.',
+                image: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'eau-15l',
+                name: 'Eau 1,5 L',
+                category: 'boissons',
+                categoryLabel: 'Boissons',
+                price: 50,
+                signature: false,
+                allowSupplements: false,
+                description: 'Bouteille d’eau minérale 1,5 L.',
+                image: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'milkshake',
+                name: 'Milkshake',
+                category: 'boissons',
+                categoryLabel: 'Boissons',
+                price: 300,
+                signature: false,
+                allowSupplements: false,
+                description: 'Milkshake glacé onctueux préparé à la commande.',
+                image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'milkshake-fraise-banane',
+                name: 'Milkshake fraise banane',
+                category: 'boissons',
+                categoryLabel: 'Boissons',
+                price: 350,
+                signature: false,
+                allowSupplements: false,
+                description: 'Milkshake fruité préparé avec fraises et bananes.',
+                image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'milkshake-nutella',
+                name: 'Milkshake Nutella',
+                category: 'boissons',
+                categoryLabel: 'Boissons',
+                price: 500,
+                signature: false,
+                allowSupplements: false,
+                description: 'Milkshake gourmand au Nutella servi glacé.',
+                image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'jus-presse-fruits',
+                name: 'Jus pressé fruits',
+                category: 'boissons',
+                categoryLabel: 'Boissons',
+                price: 350,
+                signature: false,
+                allowSupplements: false,
+                description: 'Jus de fruits frais pressé à la minute.',
+                image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=800&q=80'
+            },
+
+            // 8. GLACES
+            {
+                id: 'glace-boule',
+                name: 'Glace (1 boule)',
+                category: 'glaces',
+                categoryLabel: 'Glaces',
+                price: 80,
+                signature: false,
+                allowSupplements: true,
+                isIceCream: true,
+                description: 'Boule de glace artisanale onctueuse (80 DA la boule). Choisissez vos parfums.',
+                image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // SUPPLÉMENTS OFFICIELS EXACTS DE LA CARTE
+        const OFFICIAL_SUPPLEMENTS = {
+            fruits: [
+                { id: 'sup-kiwi', name: 'Kiwi', price: 200 },
+                { id: 'sup-ananas', name: 'Ananas', price: 100 }
+            ],
+            chocolates: [
+                { id: 'sup-nutella', name: 'Nutella', price: 200 },
+                { id: 'sup-snickers', name: 'Snickers', price: 200 },
+                { id: 'sup-bready', name: 'B-Ready', price: 250 },
+                { id: 'sup-kinder', name: 'Kinder', price: 200 },
+                { id: 'sup-milka', name: 'Milka', price: 200 },
+                { id: 'sup-bueno', name: 'Bueno', price: 200 },
+                { id: 'sup-mms', name: "M&M's", price: 150 },
+                { id: 'sup-oreo', name: 'Oreo', price: 250 },
+                { id: 'sup-raffaello', name: 'Raffaello', price: 150 }
+            ],
+            nuts: [
+                { id: 'sup-pistache', name: 'Pistache', price: 300 },
+                { id: 'sup-cajou', name: 'Cajou', price: 200 },
+                { id: 'sup-amande', name: 'Amande', price: 100 },
+                { id: 'sup-noix', name: 'Noix', price: 100 },
+                { id: 'sup-melange-secs', name: 'Mélange fruits secs', price: 100 }
+            ]
+        };
+
+        const ALL_SUPPLEMENTS = [
+            ...OFFICIAL_SUPPLEMENTS.fruits,
+            ...OFFICIAL_SUPPLEMENTS.chocolates,
+            ...OFFICIAL_SUPPLEMENTS.nuts
+        ];
+
+        // BASES OFFICIELLES POUR LE CONFIGURATEUR SUR-MESURE
+        const BUILDER_BASES = [
+            { id: 'poutine-fruits', name: 'Poutine fruits', price: 500, desc: 'Base poutine avec fruits frais & chocolat', isCrepe: false },
+            { id: 'pancake-fruits', name: 'Pancake fruits', price: 400, desc: 'Pancakes moelleux avec fruits frais', isCrepe: false },
+            { id: 'gaufre-fruits', name: 'Gaufre fruits', price: 500, desc: 'Gaufre dorée avec fruits frais', isCrepe: false },
+            { id: 'crepe-mordjene', name: 'Crêpe Mordjene', price: 300, desc: 'Crêpe croustillante ou moelleuse El Mordjene', isCrepe: true },
+            { id: 'box-cookies', name: 'Box cookies', price: 400, desc: 'Assortiment mini-cookies gourmands', isCrepe: false }
+        ];
+
+        const ICE_CREAM_FLAVORS = ['Vanille', 'Chocolat', 'Fraise', 'Pistache', 'Caramel', 'Bueno'];
+
+        /* =====================================================================
+           2. ÉTAT APPLICATIF & PERSISTANCE LOCALSTORAGE
+           ===================================================================== */
+        const state = {
+            currentView: 'accueil',
+            selectedCategory: 'all',
+            searchQuery: '',
+            cart: JSON.parse(localStorage.getItem('bgdz_cart_v2') || '[]'),
+            favorites: JSON.parse(localStorage.getItem('bgdz_favorites_v2') || '[]'),
+            orderMode: 'livraison',
+            deferredInstallPrompt: null,
+
+            modal: {
+                item: null,
+                qty: 1,
+                crepeTexture: 'Croustillante',
+                scoops: 1,
+                flavors: ['Vanille'],
+                supplements: []
+            },
+
+            builder: {
+                base: BUILDER_BASES[0],
+                crepeTexture: 'Croustillante',
+                supplements: []
+            }
+        };
+
+        /* =====================================================================
+           3. INSTALLATION PWA (ÉCRAN D'ACCUEIL)
+           ===================================================================== */
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            state.deferredInstallPrompt = e;
+            if (!sessionStorage.getItem('bgdz_pwa_dismissed')) {
+                document.getElementById('pwa-install-banner')?.classList.remove('hidden');
+            }
+        });
+
+        async function triggerPwaInstall() {
+            if (!state.deferredInstallPrompt) return;
+            state.deferredInstallPrompt.prompt();
+            await state.deferredInstallPrompt.userChoice;
+            state.deferredInstallPrompt = null;
+            document.getElementById('pwa-install-banner')?.classList.add('hidden');
+        }
+
+        function dismissPwaBanner() {
+            sessionStorage.setItem('bgdz_pwa_dismissed', '1');
+            document.getElementById('pwa-install-banner')?.classList.add('hidden');
+        }
+
+        /* =====================================================================
+           4. NAVIGATION ENTRE LES 5 ONGLETS
+           ===================================================================== */
+        function navigateTo(viewId) {
+            state.currentView = viewId;
+
+            document.querySelectorAll('.view-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.desk-tab').forEach(btn => {
+                const active = btn.dataset.nav === viewId;
+                btn.className = active
+                    ? 'desk-tab px-4 py-2 rounded-xl text-sm font-extrabold bg-gold-400 text-cocoa-950 shadow-gold-sm transition-all flex items-center gap-1.5'
+                    : 'desk-tab px-4 py-2 rounded-xl text-sm font-bold text-cream-200/80 hover:text-cream-50 hover:bg-cocoa-800 transition-all flex items-center gap-1.5';
+            });
+
+            document.querySelectorAll('.mob-tab').forEach(btn => {
+                const active = btn.dataset.mobNav === viewId;
+                btn.className = active
+                    ? 'mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold bg-gold-400/15 text-gold-400 border border-gold-400/30 transition'
+                    : 'mob-tab relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold text-cream-200/65 hover:text-cream-50 transition';
+            });
+
+            if (viewId === 'favoris') {
+                renderFavoritesView();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToCategory(catId) {
+            state.selectedCategory = catId;
+            state.searchQuery = '';
+            const searchInput = document.getElementById('menu-search-input');
+            if (searchInput) searchInput.value = '';
+            navigateTo('carte');
+            renderMenuTabs();
+            renderMenuGrid();
+        }
+
+        /* =====================================================================
+           5. SYSTÈME COMPLET DE FAVORIS
+           ===================================================================== */
+        function isItemFavorited(itemId) {
+            return state.favorites.some(f => f.type === 'menu' && f.itemId === itemId);
+        }
+
+        function persistFavorites() {
+            localStorage.setItem('bgdz_favorites_v2', JSON.stringify(state.favorites));
+            syncFavoritesUI();
+        }
+
+        function toggleFavoriteItem(itemId, event) {
+            if (event) event.stopPropagation();
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existingIdx = state.favorites.findIndex(f => f.type === 'menu' && f.itemId === itemId);
+            if (existingIdx > -1) {
+                state.favorites.splice(existingIdx, 1);
+                showToast(`Retiré des favoris : ${item.name}`);
+            } else {
+                state.favorites.unshift({
+                    favUid: `fav-menu-${item.id}`,
+                    type: 'menu',
+                    itemId: item.id,
+                    name: item.name,
+                    unitPrice: item.price,
+                    details: [],
+                    image: item.image
+                });
+                showToast(`❤️ Ajouté aux favoris : ${item.name}`);
+            }
+
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.remove('heart-pop');
+                void event.currentTarget.offsetWidth;
+                event.currentTarget.classList.add('heart-pop');
+            }
+
+            persistFavorites();
+        }
+
+        function toggleFavoriteFromModal() {
+            const item = state.modal.item;
+            if (!item) return;
+
+            const unitPrice = computeModalUnitPrice();
+            const details = state.modal.supplements.map(s => `${s.name} (+${s.price} DA)`);
+            let label = item.name;
+
+            if (item.isCrepe) {
+                label = `${item.name} (${state.modal.crepeTexture})`;
+            } else if (item.isIceCream) {
+                label = `Glace ${state.modal.scoops} boule(s)`;
+                if (state.modal.flavors.length > 0) {
+                    details.unshift(`Parfums : ${state.modal.flavors.join(', ')}`);
+                }
+            }
+
+            if (details.length === 0 && !item.isCrepe && !item.isIceCream) {
+                toggleFavoriteItem(item.id);
+                updateModalFavButton();
+                return;
+            }
+
+            state.favorites.unshift({
+                favUid: `fav-cfg-${Date.now()}`,
+                type: 'custom',
+                itemId: item.id,
+                name: label,
+                unitPrice,
+                details,
+                image: item.image
+            });
+            persistFavorites();
+            updateModalFavButton(true);
+            showToast(`❤️ Configuration enregistrée dans vos favoris !`);
+        }
+
+        function updateModalFavButton(forceLiked = false) {
+            const btn = document.getElementById('pmodal-fav-btn');
+            const item = state.modal.item;
+            if (!btn || !item) return;
+            const liked = forceLiked || isItemFavorited(item.id);
+            btn.textContent = liked ? '❤️' : '🤍';
+        }
+
+        function removeFavoriteByUid(favUid) {
+            state.favorites = state.favorites.filter(f => f.favUid !== favUid);
+            persistFavorites();
+            showToast('Favori supprimé.');
+        }
+
+        function addFavoriteToCart(favUid) {
+            const fav = state.favorites.find(f => f.favUid === favUid);
+            if (!fav) return;
+            addToCart({
+                uid: `cart-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name: fav.name,
+                unitPrice: fav.unitPrice,
+                qty: 1,
+                details: [...(fav.details || [])]
+            });
+        }
+
+        function addAllFavoritesToCart() {
+            if (state.favorites.length === 0) return;
+            state.favorites.forEach(fav => {
+                state.cart.push({
+                    uid: `cart-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    name: fav.name,
+                    unitPrice: fav.unitPrice,
+                    qty: 1,
+                    details: [...(fav.details || [])]
+                });
+            });
+            persistCart();
+            refreshCartUI();
+            openCartDrawer();
+            showToast(`${state.favorites.length} favori(s) ajouté(s) au panier !`);
+        }
+
+        function syncFavoritesUI() {
+            const count = state.favorites.length;
+
+            const deskBadge = document.getElementById('desk-fav-badge');
+            const headerCount = document.getElementById('header-fav-count');
+            const mobDot = document.getElementById('mob-fav-dot');
+
+            if (deskBadge) {
+                deskBadge.textContent = count;
+                deskBadge.classList.toggle('hidden', count === 0);
+            }
+            if (headerCount) {
+                headerCount.textContent = count;
+                headerCount.classList.toggle('hidden', count === 0);
+            }
+            if (mobDot) {
+                mobDot.classList.toggle('hidden', count === 0);
+            }
+
+            document.querySelectorAll('.fav-heart-btn').forEach(btn => {
+                const id = btn.dataset.favId;
+                btn.textContent = isItemFavorited(id) ? '❤️' : '🤍';
+            });
+
+            const strip = document.getElementById('home-favorites-strip');
+            const stripList = document.getElementById('home-favorites-list');
+            if (strip && stripList) {
+                if (count === 0) {
+                    strip.classList.add('hidden');
+                } else {
+                    strip.classList.remove('hidden');
+                    stripList.innerHTML = state.favorites.map(fav => `
+                        <div class="shrink-0 w-60 bg-cocoa-900 border border-gold-400/20 rounded-2xl p-3 flex items-center justify-between gap-2.5">
+                            <div class="min-w-0">
+                                <div class="font-bold text-xs text-cream-50 truncate">${fav.name}</div>
+                                <div class="font-mono text-xs text-gold-400 font-extrabold mt-0.5">${fav.unitPrice} DA</div>
+                            </div>
+                            <button onclick="addFavoriteToCart('${fav.favUid}')" class="shrink-0 bg-gold-gradient text-cocoa-950 font-extrabold text-xs px-3 py-2 rounded-xl hover:brightness-105 transition">
+                                + Panier
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (state.currentView === 'favoris') {
+                renderFavoritesView();
+            }
+            if (state.currentView === 'carte') {
+                renderMenuTabs();
+                if (state.selectedCategory === 'favorites') {
+                    renderMenuGrid();
+                }
+            }
+        }
+
+        function renderFavoritesView() {
+            const grid = document.getElementById('favorites-view-grid');
+            const emptyState = document.getElementById('favorites-empty-state');
+            const addAllBtn = document.getElementById('fav-add-all-btn');
+            if (!grid) return;
+
+            if (state.favorites.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                addAllBtn.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            addAllBtn.classList.remove('hidden');
+
+            grid.innerHTML = state.favorites.map(fav => `
+                <article class="bg-cocoa-850 border border-gold-400/20 rounded-3xl overflow-hidden flex flex-col justify-between shadow-card">
+                    <div>
+                        <div class="relative h-44 bg-gradient-to-br from-cocoa-800 to-cocoa-950 overflow-hidden">
+                            <img src="${fav.image}" alt="${fav.name}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cocoa-850 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-cocoa-950/85 text-berry-400 border border-berry-500/30">
+                                ${fav.type === 'custom' ? '✨ Recette Sur-Mesure' : '❤️ Favori Carte'}
+                            </span>
+                            <button onclick="removeFavoriteByUid('${fav.favUid}')" aria-label="Retirer des favoris" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-cocoa-950/85 text-cream-200 hover:text-berry-400 border border-white/15 flex items-center justify-center text-xs font-bold">
+                                ✕
+                            </button>
+                            <span class="absolute bottom-3 right-3 bg-cocoa-950/90 border border-gold-400/35 text-gold-400 font-mono font-black text-sm px-3 py-1 rounded-xl">
+                                ${fav.unitPrice} DA
+                            </span>
+                        </div>
+                        <div class="p-5 pb-3">
+                            <h3 class="font-serif font-bold text-lg text-cream-50">${fav.name}</h3>
+                            ${fav.details && fav.details.length > 0
+                                ? `<p class="text-xs text-cream-200/75 mt-1.5 leading-relaxed">${fav.details.join(' • ')}</p>`
+                                : `<p class="text-xs text-cream-200/65 mt-1">Article enregistré dans vos favoris.</p>`
+                            }
+                        </div>
+                    </div>
+                    <div class="p-5 pt-2 flex gap-2">
+                        ${fav.itemId ? `
+                            <button onclick="openProductModal('${fav.itemId}')" class="bg-cocoa-900 hover:bg-cocoa-800 border border-gold-400/25 text-cream-100 font-bold text-xs py-3 px-3.5 rounded-xl transition">
+                                Personnaliser
+                            </button>
+                        ` : ''}
+                        <button onclick="addFavoriteToCart('${fav.favUid}')" class="flex-1 bg-gold-gradient text-cocoa-950 font-extrabold text-xs py-3 px-4 rounded-xl shadow-gold-sm hover:brightness-105 transition">
+                            Commander • ${fav.unitPrice} DA
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* =====================================================================
+           6. RENDU DE L'ACCUEIL & DE LA CARTE COMPLÈTE
+           ===================================================================== */
+        function createMenuCardHTML(item, isHorizontalCard = false) {
+            const liked = isItemFavorited(item.id);
+            const wrapperClass = isHorizontalCard
+                ? 'shrink-0 w-[285px] sm:w-[310px] lg:w-auto snap-start bg-cocoa-850 border border-gold-400/20 hover:border-gold-400/45 rounded-3xl overflow-hidden flex flex-col justify-between shadow-card group transition duration-300'
+                : 'bg-cocoa-850 border border-gold-400/20 hover:border-gold-400/45 rounded-3xl overflow-hidden flex flex-col justify-between shadow-card group transition duration-300';
+
+            return `
+                <article class="${wrapperClass}">
+                    <div>
+                        <div class="relative h-48 sm:h-52 overflow-hidden bg-gradient-to-br from-cocoa-800 to-cocoa-950 cursor-pointer" onclick="openProductModal('${item.id}')">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name}" 
+                                onerror="this.style.display='none'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-cocoa-850 via-transparent to-transparent"></div>
+                            
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cocoa-950/85 text-gold-300 border border-gold-400/30">
+                                ${item.categoryLabel}
+                            </span>
+
+                            <button onclick="toggleFavoriteItem('${item.id}', event)" aria-label="Ajouter aux favoris" class="fav-heart-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-cocoa-950/85 backdrop-blur-md border border-white/15 flex items-center justify-center text-base hover:scale-110 transition" data-fav-id="${item.id}">
+                                ${liked ? '❤️' : '🤍'}
+                            </button>
+
+                            <span class="absolute bottom-3 right-3 bg-cocoa-950/90 border border-gold-400/35 text-gold-400 font-mono font-black text-sm px-3 py-1 rounded-xl">
+                                ${item.price} DA
+                            </span>
+                        </div>
+
+                        <div class="p-5 pb-3">
+                            <h3 class="font-serif font-bold text-lg text-cream-50 group-hover:text-gold-300 transition cursor-pointer" onclick="openProductModal('${item.id}')">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs text-cream-200/75 mt-1.5 line-clamp-2 leading-relaxed">
+                                ${item.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-2">
+                        <button onclick="openProductModal('${item.id}')" class="w-full bg-cocoa-800 hover:bg-gold-400 text-cream-50 hover:text-cocoa-950 border border-gold-400/30 font-extrabold text-xs py-3 px-4 rounded-xl transition">
+                            ${item.allowSupplements ? 'Personnaliser & Ajouter' : 'Ajouter au panier'}
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderHomeContent() {
+            const pillsContainer = document.getElementById('home-category-pills');
+            if (pillsContainer) {
+                const cats = MENU_CATEGORIES.filter(c => c.id !== 'all' && c.id !== 'favorites');
+                pillsContainer.innerHTML = cats.map(c => `
+                    <button onclick="jumpToCategory('${c.id}')" class="bg-cocoa-850 hover:bg-cocoa-800 border border-gold-400/20 hover:border-gold-400/45 rounded-2xl p-3 text-center transition group">
+                        <span class="text-xl block mb-1 group-hover:scale-110 transition-transform">${c.icon}</span>
+                        <span class="text-xs font-bold text-cream-100 block">${c.label}</span>
+                    </button>
+                `).join('');
+            }
+
+            const sigContainer = document.getElementById('home-signatures-scroll');
+            if (sigContainer) {
+                const signatures = MENU_ITEMS.filter(i => i.signature);
+                sigContainer.innerHTML = signatures.map(item => createMenuCardHTML(item, true)).join('');
+            }
+        }
+
+        function renderMenuTabs() {
+            const tabsEl = document.getElementById('menu-category-tabs');
+            if (!tabsEl) return;
+
+            tabsEl.innerHTML = MENU_CATEGORIES.map(cat => {
+                let count = 0;
+                if (cat.id === 'all') count = MENU_ITEMS.length;
+                else if (cat.id === 'favorites') count = state.favorites.filter(f => f.type === 'menu').length;
+                else count = MENU_ITEMS.filter(i => i.category === cat.id).length;
+
+                const active = state.selectedCategory === cat.id;
+                return `
+                    <button onclick="selectMenuCategory('${cat.id}')" class="shrink-0 px-4 py-2.5 rounded-2xl text-xs font-extrabold transition flex items-center gap-2 border ${
+                        active
+                            ? 'bg-gold-gradient text-cocoa-950 border-gold-200 shadow-gold-sm'
+                            : 'bg-cocoa-850 text-cream-200/80 border-gold-400/15 hover:border-gold-400/40'
+                    }">
+                        <span>${cat.icon} ${cat.label}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono ${active ? 'bg-cocoa-950/20 text-cocoa-950' : 'bg-cocoa-900 text-gold-400'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectMenuCategory(catId) {
+            state.selectedCategory = catId;
+            renderMenuTabs();
+            renderMenuGrid();
+        }
+
+        function onMenuSearch() {
+            const input = document.getElementById('menu-search-input');
+            state.searchQuery = input ? input.value.trim().toLowerCase() : '';
+            renderMenuGrid();
+        }
+
+        function resetMenuFilters() {
+            state.selectedCategory = 'all';
+            state.searchQuery = '';
+            const input = document.getElementById('menu-search-input');
+            if (input) input.value = '';
+            renderMenuTabs();
+            renderMenuGrid();
+        }
+
+        function renderMenuGrid() {
+            const grid = document.getElementById('menu-products-grid');
+            const emptyBox = document.getElementById('menu-empty-state');
+            if (!grid) return;
+
+            const filtered = MENU_ITEMS.filter(item => {
+                let matchCat = true;
+                if (state.selectedCategory === 'favorites') {
+                    matchCat = isItemFavorited(item.id);
+                } else if (state.selectedCategory !== 'all') {
+                    matchCat = item.category === state.selectedCategory;
+                }
+
+                const matchQuery = !state.searchQuery ||
+                    item.name.toLowerCase().includes(state.searchQuery) ||
+                    item.description.toLowerCase().includes(state.searchQuery) ||
+                    item.categoryLabel.toLowerCase().includes(state.searchQuery);
+
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                if (state.selectedCategory === 'favorites') {
+                    document.getElementById('menu-empty-title').textContent = 'Aucun article favori dans la carte';
+                    document.getElementById('menu-empty-desc').textContent = 'Touchez le cœur ❤️ sur vos produits préférés pour les filtrer ici instantanément.';
+                } else {
+                    document.getElementById('menu-empty-title').textContent = 'Aucun article trouvé';
+                    document.getElementById('menu-empty-desc').textContent = 'Essayez un autre terme ou créez votre propre recette dans l’onglet Sur-Mesure.';
+                }
+            } else {
+                emptyBox.classList.add('hidden');
+                grid.innerHTML = filtered.map(item => createMenuCardHTML(item, false)).join('');
+            }
+        }
+
+        /* =====================================================================
+           7. MODALE DE PERSONNALISATION D'ARTICLE
+           ===================================================================== */
+        function openProductModal(itemId) {
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+
+            state.modal.item = item;
+            state.modal.qty = 1;
+            state.modal.crepeTexture = 'Croustillante';
+            state.modal.scoops = 1;
+            state.modal.flavors = ['Vanille'];
+            state.modal.supplements = [];
+
+            const imgEl = document.getElementById('pmodal-img');
+            imgEl.style.display = 'block';
+            imgEl.src = item.image;
+
+            document.getElementById('pmodal-cat').textContent = item.categoryLabel;
+            document.getElementById('pmodal-title').textContent = item.name;
+            document.getElementById('pmodal-desc').textContent = item.description;
+            document.getElementById('pmodal-qty').textContent = '1';
+            document.getElementById('pmodal-note-input').value = '';
+            updateModalFavButton();
+
+            const specEl = document.getElementById('pmodal-specific-options');
+            specEl.innerHTML = '';
+
+            if (item.isCrepe) {
+                specEl.innerHTML = `
+                    <div class="bg-cocoa-850 border border-gold-400/25 rounded-2xl p-3.5 space-y-2">
+                        <label class="text-xs font-extrabold text-gold-400 uppercase block">Cuisson de la crêpe :</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setModalCrepeTexture('Croustillante')" id="m-tex-croust" class="py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-cocoa-950 transition">
+                                Croustillante
+                            </button>
+                            <button type="button" onclick="setModalCrepeTexture('Moelleuse')" id="m-tex-moell" class="py-2.5 rounded-xl text-xs font-extrabold bg-cocoa-900 text-cream-100 border border-white/10 transition">
+                                Moelleuse
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (item.isIceCream) {
+                specEl.innerHTML = `
+                    <div class="bg-cocoa-850 border border-gold-400/25 rounded-2xl p-3.5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-extrabold text-gold-400 uppercase">Nombre de boules (80 DA/boule) :</label>
+                            <div class="flex gap-1.5">
+                                ${[1, 2, 3, 4].map(n => `
+                                    <button type="button" onclick="setModalScoops(${n})" class="m-scoop-btn w-8 h-8 rounded-lg font-mono font-bold text-xs ${n === 1 ? 'bg-gold-400 text-cocoa-950' : 'bg-cocoa-900 text-cream-100 border border-white/10'}" data-n="${n}">${n}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-cream-200/75 block mb-1.5">Parfums au choix :</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${ICE_CREAM_FLAVORS.map(fl => `
+                                    <button type="button" onclick="toggleModalFlavor('${fl}', this)" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${fl === 'Vanille' ? 'bg-pistachio-500/25 border-pistachio-400 text-pistachio-400' : 'bg-cocoa-900 border-white/10 text-cream-200/75'}">
+                                        ${fl}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const supBox = document.getElementById('pmodal-supplements-box');
+            const supSections = document.getElementById('pmodal-supplements-sections');
+
+            if (item.allowSupplements) {
+                supBox.classList.remove('hidden');
+                const groups = [
+                    { title: 'Fruits', list: OFFICIAL_SUPPLEMENTS.fruits },
+                    { title: 'Chocolats & Gourmandises', list: OFFICIAL_SUPPLEMENTS.chocolates },
+                    { title: 'Fruits Secs', list: OFFICIAL_SUPPLEMENTS.nuts }
+                ];
+
+                supSections.innerHTML = groups.map(grp => `
+                    <div>
+                        <div class="text-[11px] font-bold text-cream-200/65 uppercase tracking-wider mb-1.5">${grp.title}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${grp.list.map(sup => `
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-cocoa-850 border border-white/10 hover:border-gold-400/40 cursor-pointer transition select-none">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" onchange="toggleModalSup('${sup.id}')" class="accent-amber-400 w-4 h-4 rounded">
+                                        <span class="text-xs font-semibold text-cream-100">${sup.name}</span>
+                                    </div>
+                                    <span class="font-mono text-xs font-bold text-gold-400">+${sup.price} DA</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                supBox.classList.add('hidden');
+            }
+
+            refreshModalPrice();
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setModalCrepeTexture(texture) {
+            state.modal.crepeTexture = texture;
+            const cBtn = document.getElementById('m-tex-croust');
+            const mBtn = document.getElementById('m-tex-moell');
+            if (texture === 'Croustillante') {
+                cBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-cocoa-950 transition';
+                mBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-cocoa-900 text-cream-100 border border-white/10 transition';
+            } else {
+                mBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-cocoa-950 transition';
+                cBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-cocoa-900 text-cream-100 border border-white/10 transition';
+            }
+        }
+
+        function setModalScoops(n) {
+            state.modal.scoops = n;
+            document.querySelectorAll('.m-scoop-btn').forEach(btn => {
+                const v = parseInt(btn.dataset.n, 10);
+                btn.className = v === n
+                    ? 'm-scoop-btn w-8 h-8 rounded-lg font-mono font-bold text-xs bg-gold-400 text-cocoa-950'
+                    : 'm-scoop-btn w-8 h-8 rounded-lg font-mono font-bold text-xs bg-cocoa-900 text-cream-100 border border-white/10';
+            });
+            refreshModalPrice();
+        }
+
+        function toggleModalFlavor(flavor, btn) {
+            const idx = state.modal.flavors.indexOf(flavor);
+            if (idx > -1) {
+                state.modal.flavors.splice(idx, 1);
+                btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border transition bg-cocoa-900 border-white/10 text-cream-200/75';
+            } else {
+                state.modal.flavors.push(flavor);
+                btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold border transition bg-pistachio-500/25 border-pistachio-400 text-pistachio-400';
+            }
+        }
+
+        function toggleModalSup(supId) {
+            const idx = state.modal.supplements.findIndex(s => s.id === supId);
+            if (idx > -1) {
+                state.modal.supplements.splice(idx, 1);
+            } else {
+                const found = ALL_SUPPLEMENTS.find(s => s.id === supId);
+                if (found) state.modal.supplements.push(found);
+            }
+            refreshModalPrice();
+        }
+
+        function changeModalQty(delta) {
+            state.modal.qty = Math.max(1, state.modal.qty + delta);
+            document.getElementById('pmodal-qty').textContent = state.modal.qty;
+            refreshModalPrice();
+        }
+
+        function computeModalUnitPrice() {
+            const item = state.modal.item;
+            if (!item) return 0;
+            const base = item.isIceCream ? (80 * state.modal.scoops) : item.price;
+            const sups = state.modal.supplements.reduce((sum, s) => sum + s.price, 0);
+            return base + sups;
+        }
+
+        function refreshModalPrice() {
+            const total = computeModalUnitPrice() * state.modal.qty;
+            document.getElementById('pmodal-total-price').textContent = `${total} DA`;
+        }
+
+        function submitModalToCart() {
+            const item = state.modal.item;
+            if (!item) return;
+
+            let title = item.name;
+            const details = state.modal.supplements.map(s => `${s.name} (+${s.price} DA)`);
+            const note = document.getElementById('pmodal-note-input').value.trim();
+
+            if (item.isCrepe) {
+                title = `${item.name} (${state.modal.crepeTexture})`;
+            } else if (item.isIceCream) {
+                title = `Glace ${state.modal.scoops} boule(s)`;
+                if (state.modal.flavors.length > 0) {
+                    details.unshift(`Parfums : ${state.modal.flavors.join(', ')}`);
+                }
+            }
+
+            if (note) {
+                details.push(`Note : ${note}`);
+            }
+
+            addToCart({
+                uid: `cart-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name: title,
+                unitPrice: computeModalUnitPrice(),
+                qty: state.modal.qty,
+                details
+            });
+
+            closeProductModal();
+        }
+
+        /* =====================================================================
+           8. CONFIGURATEUR SUR-MESURE (COMPOSE TA BOX / CRÊPE)
+           ===================================================================== */
+        function renderBuilder() {
+            const basesEl = document.getElementById('builder-bases-grid');
+            if (basesEl) {
+                basesEl.innerHTML = BUILDER_BASES.map(b => {
+                    const active = state.builder.base.id === b.id;
+                    return `
+                        <button type="button" onclick="selectBuilderBase('${b.id}')" class="p-3.5 rounded-2xl border text-left transition flex items-start justify-between gap-2 ${
+                            active
+                                ? 'bg-gold-400/15 border-gold-400'
+                                : 'bg-cocoa-900 border-white/10 hover:border-gold-400/40'
+                        }">
+                            <div>
+                                <div class="font-bold text-sm text-cream-50">${b.name}</div>
+                                <div class="text-[11px] text-cream-200/65 mt-0.5">${b.desc}</div>
+                            </div>
+                            <span class="font-mono text-xs font-extrabold text-gold-400 shrink-0">${b.price} DA</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const texBox = document.getElementById('builder-crepe-texture-box');
+            if (texBox) {
+                if (state.builder.base.isCrepe) {
+                    texBox.classList.remove('hidden');
+                    const cBtn = document.getElementById('b-tex-croust');
+                    const mBtn = document.getElementById('b-tex-moell');
+                    cBtn.className = state.builder.crepeTexture === 'Croustillante'
+                        ? 'py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-cocoa-950 transition'
+                        : 'py-2.5 rounded-xl text-xs font-extrabold bg-cocoa-900 text-cream-100 border border-white/10 transition';
+                    mBtn.className = state.builder.crepeTexture === 'Moelleuse'
+                        ? 'py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-cocoa-950 transition'
+                        : 'py-2.5 rounded-xl text-xs font-extrabold bg-cocoa-900 text-cream-100 border border-white/10 transition';
+                } else {
+                    texBox.classList.add('hidden');
+                }
+            }
+
+            renderBuilderSupGroup('builder-chocolates-grid', OFFICIAL_SUPPLEMENTS.chocolates);
+            renderBuilderSupGroup('builder-fruits-grid', OFFICIAL_SUPPLEMENTS.fruits);
+            renderBuilderSupGroup('builder-nuts-grid', OFFICIAL_SUPPLEMENTS.nuts);
+
+            updateBuilderReceipt();
+        }
+
+        function renderBuilderSupGroup(containerId, list) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = list.map(sup => {
+                const selected = state.builder.supplements.some(s => s.id === sup.id);
+                return `
+                    <button type="button" onclick="toggleBuilderSup('${sup.id}')" class="p-3 rounded-2xl border text-left transition flex flex-col justify-between ${
+                        selected
+                            ? 'bg-gold-400/20 border-gold-400 text-cream-50'
+                            : 'bg-cocoa-900 border-white/10 text-cream-200/85 hover:border-gold-400/40'
+                    }">
+                        <div class="flex items-center justify-between w-full mb-1">
+                            <span class="font-bold text-xs">${sup.name}</span>
+                            <span class="w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center shrink-0 ${selected ? 'bg-gold-400 text-cocoa-950' : 'bg-cocoa-800 text-cream-200/40'}">
+                                ${selected ? '✓' : '+'}
+                            </span>
+                        </div>
+                        <span class="font-mono text-[11px] font-bold text-gold-400">+${sup.price} DA</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectBuilderBase(baseId) {
+            const found = BUILDER_BASES.find(b => b.id === baseId);
+            if (found) {
+                state.builder.base = found;
+                renderBuilder();
+            }
+        }
+
+        function setBuilderCrepeTexture(texture) {
+            state.builder.crepeTexture = texture;
+            renderBuilder();
+        }
+
+        function toggleBuilderSup(supId) {
+            const idx = state.builder.supplements.findIndex(s => s.id === supId);
+            if (idx > -1) {
+                state.builder.supplements.splice(idx, 1);
+            } else {
+                const found = ALL_SUPPLEMENTS.find(s => s.id === supId);
+                if (found) state.builder.supplements.push(found);
+            }
+            renderBuilder();
+        }
+
+        function resetBuilder() {
+            state.builder.base = BUILDER_BASES[0];
+            state.builder.crepeTexture = 'Croustillante';
+            state.builder.supplements = [];
+            const nameInput = document.getElementById('builder-custom-name');
+            if (nameInput) nameInput.value = '';
+            renderBuilder();
+        }
+
+        function buildCurrentCustomConfig() {
+            const { base, crepeTexture, supplements } = state.builder;
+            const customLabel = document.getElementById('builder-custom-name')?.value.trim();
+            const total = base.price + supplements.reduce((sum, s) => sum + s.price, 0);
+
+            const baseDisplayName = base.isCrepe ? `${base.name} (${crepeTexture})` : base.name;
+            const title = customLabel ? `${customLabel} — ${baseDisplayName}` : `${baseDisplayName} Sur-Mesure`;
+            const details = supplements.map(s => `${s.name} (+${s.price} DA)`);
+
+            const baseMenuRef = MENU_ITEMS.find(m => m.id === base.id);
+            const image = baseMenuRef ? baseMenuRef.image : 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80';
+
+            return { title, baseDisplayName, total, details, image, baseId: base.id };
+        }
+
+        function updateBuilderReceipt() {
+            const cfg = buildCurrentCustomConfig();
+            document.getElementById('builder-receipt-title').textContent = cfg.title;
+            document.getElementById('builder-receipt-total').textContent = `${cfg.total} DA`;
+
+            const linesEl = document.getElementById('builder-receipt-lines');
+            let html = `
+                <div class="flex justify-between items-center bg-cocoa-950 px-3 py-2 rounded-xl border border-white/5">
+                    <span class="font-bold text-cream-50">${cfg.baseDisplayName}</span>
+                    <span class="font-mono text-xs text-gold-400">${state.builder.base.price} DA</span>
+                </div>
+            `;
+
+            state.builder.supplements.forEach(s => {
+                html += `
+                    <div class="flex justify-between items-center bg-cocoa-950/60 px-3 py-1.5 rounded-xl text-xs">
+                        <span class="text-cream-200/90">+ ${s.name}</span>
+                        <span class="font-mono text-gold-300">+${s.price} DA</span>
+                    </div>
+                `;
+            });
+
+            linesEl.innerHTML = html;
+        }
+
+        function saveBuilderToFavorites() {
+            const cfg = buildCurrentCustomConfig();
+            state.favorites.unshift({
+                favUid: `fav-custom-${Date.now()}`,
+                type: 'custom',
+                itemId: cfg.baseId,
+                name: cfg.title,
+                unitPrice: cfg.total,
+                details: cfg.details,
+                image: cfg.image
+            });
+            persistFavorites();
+            showToast(`❤️ "${cfg.title}" sauvegardé dans vos favoris !`);
+        }
+
+        function addBuilderToCart() {
+            const cfg = buildCurrentCustomConfig();
+            addToCart({
+                uid: `cart-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name: cfg.title,
+                unitPrice: cfg.total,
+                qty: 1,
+                details: cfg.details
+            });
+        }
+
+        /* =====================================================================
+           9. PANIER PERSISTANT & COMMANDE DIRECTE WHATSAPP
+           ===================================================================== */
+        function addToCart(entry) {
+            state.cart.push(entry);
+            persistCart();
+            refreshCartUI();
+            showToast(`Ajouté au panier : ${entry.name}`);
+        }
+
+        function quickAddMenuItem(itemId) {
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+            addToCart({
+                uid: `cart-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name: item.name,
+                unitPrice: item.price,
+                qty: 1,
+                details: []
+            });
+        }
+
+        function changeCartItemQty(index, delta) {
+            if (!state.cart[index]) return;
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+            persistCart();
+            refreshCartUI();
+        }
+
+        function persistCart() {
+            localStorage.setItem('bgdz_cart_v2', JSON.stringify(state.cart));
+        }
+
+        function openCartDrawer() {
+            document.getElementById('cart-drawer').classList.remove('hidden');
+            refreshCartUI();
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function setOrderMode(mode) {
+            state.orderMode = mode;
+            ['livraison', 'emporter', 'surplace'].forEach(m => {
+                const btn = document.getElementById(`mode-btn-${m}`);
+                if (!btn) return;
+                btn.className = m === mode
+                    ? 'order-mode-btn py-2.5 px-2 rounded-xl text-xs font-extrabold border border-gold-400 bg-gold-400 text-cocoa-950 text-center transition'
+                    : 'order-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-white/10 bg-cocoa-900 text-cream-200/75 text-center transition';
+            });
+
+            const addrGroup = document.getElementById('checkout-address-group');
+            if (addrGroup) {
+                addrGroup.style.display = mode === 'livraison' ? 'block' : 'none';
+            }
+        }
+
+        function refreshCartUI() {
+            const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalDa = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+
+            document.getElementById('header-cart-total').textContent = `${totalDa} DA`;
+            const badge = document.getElementById('header-cart-badge');
+            if (totalQty > 0) {
+                badge.textContent = totalQty;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const mobBar = document.getElementById('mobile-floating-cart');
+            if (totalQty > 0) {
+                mobBar.classList.remove('hidden');
+                document.getElementById('mob-cart-count').textContent = totalQty;
+                document.getElementById('mob-cart-total').textContent = `${totalDa} DA →`;
+            } else {
+                mobBar.classList.add('hidden');
+            }
+
+            const listEl = document.getElementById('cart-items-list');
+            const pairingBox = document.getElementById('cart-pairing-box');
+            const formBox = document.getElementById('cart-checkout-form');
+            const footerBox = document.getElementById('cart-drawer-footer');
+
+            if (state.cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <h4 class="font-serif font-bold text-xl text-cream-50">Votre panier est vide</h4>
+                        <p class="text-xs text-cream-200/65 max-w-xs mx-auto">Explorez la carte ou composez votre box sur-mesure pour commander.</p>
+                        <button onclick="closeCartDrawer(); navigateTo('carte');" class="mt-2 bg-gold-gradient text-cocoa-950 font-extrabold text-xs px-5 py-3 rounded-xl shadow-gold-sm">
+                            Parcourir la Carte
+                        </button>
+                    </div>
+                `;
+                pairingBox.classList.add('hidden');
+                formBox.classList.add('hidden');
+                footerBox.classList.add('hidden');
+                return;
+            }
+
+            pairingBox.classList.remove('hidden');
+            formBox.classList.remove('hidden');
+            footerBox.classList.remove('hidden');
+
+            listEl.innerHTML = state.cart.map((item, idx) => `
+                <div class="bg-cocoa-850 border border-gold-400/15 rounded-2xl p-3.5 flex items-start justify-between gap-3">
+                    <div class="space-y-1 flex-1">
+                        <div class="font-bold text-sm text-cream-50 leading-snug">${item.name}</div>
+                        ${item.details && item.details.length > 0 ? `<div class="text-[11px] text-cream-200/65 leading-relaxed">${item.details.join(' • ')}</div>` : ''}
+                        <div class="font-mono text-xs font-extrabold text-gold-400 pt-0.5">${item.unitPrice * item.qty} DA</div>
+                    </div>
+                    <div class="flex items-center bg-cocoa-950 border border-white/10 rounded-xl p-0.5 shrink-0">
+                        <button onclick="changeCartItemQty(${idx}, -1)" class="w-7 h-7 font-black text-gold-400 hover:bg-cocoa-800 rounded-lg">−</button>
+                        <span class="w-7 text-center font-mono text-xs font-bold">${item.qty}</span>
+                        <button onclick="changeCartItemQty(${idx}, 1)" class="w-7 h-7 font-black text-gold-400 hover:bg-cocoa-800 rounded-lg">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('cart-footer-total').textContent = `${totalDa} DA`;
+            setOrderMode(state.orderMode);
+        }
+
+        function formatWhatsAppTicket() {
+            const name = document.getElementById('checkout-name').value.trim();
+            const phone = document.getElementById('checkout-phone').value.trim();
+            const address = document.getElementById('checkout-address').value.trim();
+            const notes = document.getElementById('checkout-notes').value.trim();
+            const totalDa = state.cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+
+            const modeLabels = {
+                livraison: `Livraison à Tizi Ouzou (${address || 'adresse à préciser'})`,
+                emporter: 'À emporter (en face de la SAA)',
+                surplace: 'Sur place'
+            };
+
+            let ticket = `COMMANDE BON GOÛT DZ\n`;
+            ticket += `--------------------------------\n`;
+            if (name) ticket += `Client : ${name}\n`;
+            if (phone) ticket += `Téléphone : ${phone}\n`;
+            ticket += `Mode : ${modeLabels[state.orderMode]}\n`;
+            if (notes) ticket += `Note : ${notes}\n`;
+            ticket += `--------------------------------\n`;
+
+            state.cart.forEach((item, idx) => {
+                ticket += `${idx + 1}. ${item.qty}x ${item.name} — ${item.unitPrice * item.qty} DA\n`;
+                if (item.details && item.details.length > 0) {
+                    ticket += `   • ${item.details.join(', ')}\n`;
+                }
+            });
+
+            ticket += `--------------------------------\n`;
+            ticket += `TOTAL : ${totalDa} DA`;
+            return ticket;
+        }
+
+        function submitOrderWhatsApp() {
+            if (state.cart.length === 0) return;
+
+            const name = document.getElementById('checkout-name').value.trim();
+            const phone = document.getElementById('checkout-phone').value.trim();
+            const address = document.getElementById('checkout-address').value.trim();
+
+            if (!name || !phone) {
+                showToast('Veuillez indiquer votre nom et votre numéro de téléphone.');
+                return;
+            }
+            if (state.orderMode === 'livraison' && !address) {
+                showToast('Veuillez indiquer votre quartier / adresse à Tizi Ouzou.');
+                return;
+            }
+
+            if (window.goatcounter && window.goatcounter.count) {
+                window.goatcounter.count({
+                    path: 'clic-commande-whatsapp',
+                    title: 'Clic Commander WhatsApp',
+                    event: true
+                });
+            }
+
+            const message = formatWhatsAppTicket();
+            const url = `https://wa.me/213552869979?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showToast('Redirection vers WhatsApp avec votre commande.');
+        }
+
+        function copyOrderTicket() {
+            if (state.cart.length === 0) return;
+            copyToClipboard(formatWhatsAppTicket(), 'Ticket de commande copié.');
+        }
+
+        /* =====================================================================
+           10. PARTAGE & UTILITAIRES PRESSE-PAPIERS / TOAST
+           ===================================================================== */
+        function shareShopOnWhatsApp() {
+            const text = `Bon Goût DZ (@bongoutdz) — Le goût du bonheur\nAdresse : En face de la SAA, Tizi Ouzou (P22R+6QJ)\nTél / WhatsApp : 0552 86 99 79\nGoogle Maps : https://www.google.com/maps/search/?api=1&query=P22R%2B6QJ+Tizi+Ouzou`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function copyShopSummary() {
+            const text = `BON GOÛT DZ (@bongoutdz) — Le goût du bonheur\nPoutines sucrées, Pancakes, Gaufres, Crêpes Mordjene & chocolat, Cheesecake San Sebastián, Box Cookies, Milkshakes & Glaces.\nHoraires : 11h–00h (sauf Vendredi 14h–00h)\nAdresse : En face de la SAA, Tizi Ouzou (P22R+6QJ)\nTél / WhatsApp : 0552 86 99 79`;
+            copyToClipboard(text, 'Fiche boutique copiée.');
+        }
+
+        function copyShopAddress() {
+            copyToClipboard('P22R+6QJ, En face de la SAA, Tizi Ouzou', 'Adresse copiée.');
+        }
+
+        function copyToClipboard(text, confirmation) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(confirmation);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'bg-cocoa-850 border border-gold-400/50 text-cream-50 text-xs font-bold px-4 py-3 rounded-2xl shadow-2xl pointer-events-auto transition-opacity duration-300';
+            toast.textContent = msg;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        /* =====================================================================
+           11. INITIALISATION AU CHARGEMENT
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            navigateTo('accueil');
+            renderHomeContent();
+            renderMenuTabs();
+            renderMenuGrid();
+            renderBuilder();
+            syncFavoritesUI();
+            refreshCartUI();
+        });
+    </script>
+
+    <!-- ==================== GOATCOUNTER ANALYTICS ==================== -->
+    <script data-goatcounter="https://mehdikirusaki.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+                      </html>
